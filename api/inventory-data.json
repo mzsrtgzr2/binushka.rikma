@@ -519,7 +519,7 @@
     "workshop-monthly-meeting": {
       "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",
       "price": 110,
-      "stock": 3,
+      "stock": 2,
       "outOfStock": false,
       "limitedStock": true
     },

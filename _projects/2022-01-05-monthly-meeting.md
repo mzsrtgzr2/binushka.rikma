@@ -10,7 +10,7 @@ form_url: "https://pages.greeninvoice.co.il/payments/links/59988810-26f7-4902-9e
 registration_full: false
 hide: false
 cart_price: 110
-spots: 3
+spots: 2
 order: 5
 last_places: false
 hide_last_places: true

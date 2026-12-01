@@ -1,0 +1,13 @@
+{
+  "orderId": "7480f8460b3e142049c85d96",
+  "documentId": "ba4ba8e8-b5b1-49c9-9e95-31cdd4d96c8a",
+  "amount": 110,
+  "purchases": [
+    {
+      "slug": "scissors",
+      "quantity": 1,
+      "variant": "9"
+    }
+  ],
+  "paidAt": "2026-12-01T07:55:07.599Z"
+}

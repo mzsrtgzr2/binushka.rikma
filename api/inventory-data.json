@@ -8,10 +8,9 @@
       "price": 450
     },
     "dmc-etoile-set": {
-      "stock": 0,
-      "outOfStock": true,
+      "stock": 4,
+      "outOfStock": false,
       "limitedStock": false,
-      "preorder": true,
       "name": "סט חוטים מנצנצים",
       "price": 330
     },
@@ -243,7 +242,7 @@
           "stock": 1
         },
         "9-2": {
-          "stock": 2
+          "stock": 4
         },
         "type-3": {
           "stock": 0

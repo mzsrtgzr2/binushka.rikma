@@ -5,9 +5,9 @@ date: 2026-11-08 09:00:00 +0200
 image: /images/scrunchies/gallery/scrunchie-poodle-tzarfati-fancy-2.jpg
 price: ₪85
 cart_price: 85
-stock: 1
-limited_stock: true
-out_of_stock: false
+stock: 0
+limited_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: fancy

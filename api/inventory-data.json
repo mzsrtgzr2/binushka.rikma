@@ -319,9 +319,9 @@
       "price": 85
     },
     "scrunchie-poodle-tzarfati-fancy": {
-      "stock": 1,
-      "outOfStock": false,
-      "limitedStock": true,
+      "stock": 0,
+      "outOfStock": true,
+      "limitedStock": false,
       "name": "סקראנצ'י פודל צרפתי עם כתר",
       "price": 85
     },

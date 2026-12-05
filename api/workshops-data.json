@@ -6,13 +6,6 @@
     "shipping": false,
     "stock": 10
   },
-  "workshop-hosting-04-12": {
-    "name": "סדנה מעשית לאירוח, אפייה והכנות מראש — ב4.12 שישי בבוקר",
-    "price": 500,
-    "kind": "workshop",
-    "shipping": false,
-    "stock": 0
-  },
   "workshop-monthly-meeting": {
     "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",
     "price": 110,

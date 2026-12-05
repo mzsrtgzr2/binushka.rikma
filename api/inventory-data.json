@@ -600,6 +600,13 @@
       "outOfStock": false,
       "limitedStock": false
     },
+    "workshop-mothers-march-27": {
+      "name": "רקמה לאימהות בחופשת לידה — ימי שני החל מה1 במרץ",
+      "price": 1090,
+      "stock": 8,
+      "outOfStock": false,
+      "limitedStock": false
+    },
     "workshop-private-lesson": {
       "name": "שיעור רקמה פרטי — בזמן שמתאים לשתינו",
       "price": 350,

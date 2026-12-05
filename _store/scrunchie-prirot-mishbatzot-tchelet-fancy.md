@@ -5,9 +5,9 @@ date: 2026-11-08 09:30:00 +0200
 image: /images/scrunchies/gallery/scrunchie-prirot-mishbatzot-tchelet-fancy-2.jpg
 price: ₪85
 cart_price: 85
-stock: 1
+stock: 0
 limited_stock: true
-out_of_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: fancy

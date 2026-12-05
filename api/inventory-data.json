@@ -284,8 +284,8 @@
       "price": 85
     },
     "scrunchie-mishbatzot-kachol-lavan-large": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י משבצות כחול לבן",
       "price": 45
@@ -326,29 +326,29 @@
       "price": 85
     },
     "scrunchie-poodle-tzarfati-large": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פודל צרפתי",
       "price": 45
     },
     "scrunchie-prachim-adumim": {
-      "stock": 2,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פרחים אדום",
       "price": 45
     },
     "scrunchie-prachim-kecholim": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פרחים כחולים",
       "price": 45
     },
     "scrunchie-prachim-sgulim": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פרחים סגולים",
       "price": 30
@@ -361,8 +361,8 @@
       "price": 30
     },
     "scrunchie-prirot-mishbatzot-tchelet-fancy": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פירות על משבצות תכלת עם כתר",
       "price": 85
@@ -382,36 +382,36 @@
       "price": 30
     },
     "scrunchie-psim-bezh-large": {
-      "stock": 3,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים בז'",
       "price": 45
     },
     "scrunchie-psim-bezh-regular": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים בז'",
       "price": 30
     },
     "scrunchie-psim-sagol-kachol": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים סגול כחול",
       "price": 30
     },
     "scrunchie-psim-turquiz-regular": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים טורקיז",
       "price": 30
     },
     "scrunchie-psim-turquiz": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים טורקיז",
       "price": 45
@@ -424,15 +424,15 @@
       "price": 30
     },
     "scrunchie-rikmat-prachim-bezh-regular": {
-      "stock": 2,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י רקמת פרחים בז׳",
       "price": 30
     },
     "scrunchie-rikmat-prachim-shechora-large": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י רקמת פרחים שחורה",
       "price": 45

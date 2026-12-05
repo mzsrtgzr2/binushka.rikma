@@ -4,9 +4,9 @@ subtitle: פרחים צהובים וירוקים על רקע אדום
 image: /images/scrunchies/gallery/scrunchie-prachim-adumim-1.png
 price: ₪45
 cart_price: 45
-stock: 2
+stock: 0
 limited_stock: true
-out_of_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: large

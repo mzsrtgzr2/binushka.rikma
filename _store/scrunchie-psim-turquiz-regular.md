@@ -4,9 +4,9 @@ subtitle: פסים דקים בטורקיז על רקע לבן
 image: /images/scrunchies/gallery/scrunchie-psim-turquiz-regular-2.jpg
 price: ₪30
 cart_price: 30
-stock: 1
+stock: 0
 limited_stock: true
-out_of_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular

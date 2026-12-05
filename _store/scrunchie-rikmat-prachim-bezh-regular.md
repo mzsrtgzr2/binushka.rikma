@@ -4,9 +4,9 @@ subtitle: רקמת פרחים על בז׳ טבעי
 image: /images/scrunchies/gallery/scrunchie-rikmat-prachim-bezh.png
 price: ₪30
 cart_price: 30
-stock: 2
+stock: 0
 limited_stock: true
-out_of_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular

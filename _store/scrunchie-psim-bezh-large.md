@@ -4,9 +4,9 @@ subtitle: "פסים דקים בבז' על רקע לבן"
 image: /images/scrunchies/gallery/scrunchie-psim-bezh-large-1.jpg
 price: ₪45
 cart_price: 45
-stock: 3
+stock: 0
 limited_stock: true
-out_of_stock: false
+out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: large

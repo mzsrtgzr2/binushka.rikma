@@ -229,6 +229,13 @@
       "limitedStock": false,
       "name": "טוש לבדים"
     },
+    "prym-marker-white": {
+      "stock": 3,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "טוש לבן לבדים כהים",
+      "price": 40
+    },
     "scissors": {
       "stock": null,
       "outOfStock": false,

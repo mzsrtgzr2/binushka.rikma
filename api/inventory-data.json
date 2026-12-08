@@ -226,15 +226,19 @@
     "prym-marker-purple": {
       "stock": null,
       "outOfStock": false,
-      "limitedStock": false,
-      "name": "טוש לבדים"
-    },
-    "prym-marker-white": {
-      "stock": 3,
-      "outOfStock": false,
       "limitedStock": true,
-      "name": "טוש לבן לבדים כהים",
-      "price": 40
+      "name": "טוש לבדים",
+      "variants": {
+        "water": {
+          "stock": null
+        },
+        "disappearing": {
+          "stock": null
+        },
+        "white": {
+          "stock": 3
+        }
+      }
     },
     "scissors": {
       "stock": null,

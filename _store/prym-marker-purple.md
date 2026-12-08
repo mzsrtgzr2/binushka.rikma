@@ -1,9 +1,9 @@
 ---
 title: טוש לבדים
 date: 2026-09-23 12:13:00 +0000
-subtitle: מתנדף או יורד במים
+subtitle: מתנדף, יורד במים או לבן לבדים כהים
 image: /images/store/prym-marker-purple/screenshot-2026-10-01-at-11-57-39-mupaxdek.jpg
-price: ₪30
+price: ₪30 – ₪40
 out_of_stock: false
 limited_stock: false
 hide: false
@@ -33,6 +33,15 @@ variants:
       - /images/store/prym-marker-purple/screenshot-2026-09-23-at-15-10-48-mue2d7ma.png
       - /images/store/prym-marker-purple/screenshot-2026-09-23-at-23-02-36-muej5m4e.jpg
     description: "מתנדף מעצמו או במים. מתאים לשימוש על כל הבדים - כותנה, קנבס, חולצות וכו."
+  white:
+    name: לבן לבדים כהים
+    price: 40
+    stock: 3
+    image: /images/store/prym-marker-white/prym-marker-white-01.jpg
+    gallery:
+      - /images/store/prym-marker-white/prym-marker-white-02.jpg
+      - /images/store/prym-marker-white/prym-marker-white-03.jpg
+    description: "טוש לבן של חברת prym, מיועד במיוחד לבדים כהים. הסימון יורד במים, כך שאפשר לסמן בבטחה ואז להעלים את הקו לגמרי."
 ---
 
 בשימוש יום יומי אצלי על בדי הרקמה. מתאים לשימוש על כל הבדים - כותנה, קנבס, חולצות וכו.

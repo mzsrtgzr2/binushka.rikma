@@ -23,6 +23,8 @@
   "redirects": [
     { "source": "/admin", "destination": "/admin/store/", "permanent": false },
     { "source": "/admin/", "destination": "/admin/store/", "permanent": false },
+    { "source": "/store/prym-marker-white", "destination": "/store/prym-marker-purple/", "permanent": true },
+    { "source": "/store/prym-marker-white/", "destination": "/store/prym-marker-purple/", "permanent": true },
     { "source": "/scrunchies-gallery", "destination": "/store/scrunchies/", "permanent": true },
     { "source": "/scrunchies-gallery/", "destination": "/store/scrunchies/", "permanent": true }
   ],

@@ -8,7 +8,10 @@ cart_price: 40
 stock: 3
 out_of_stock: false
 limited_stock: false
-hide: false
+hide: true
+in_cart: false
+noindex: true
+sitemap: false
 order: 4
 preorder: false
 category: markers-stickers

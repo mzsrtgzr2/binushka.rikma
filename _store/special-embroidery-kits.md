@@ -103,10 +103,7 @@ variants:
     gallery:
       - /images/store/embroidery-tablecloth/vog-summer-outline.jpg
       - /images/store/embroidery-tablecloth/vog-summer-detail.jpg
-    description: >-
-      ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחי קיץ באדום וכחול.
-      מפה 80×80 ס״מ, 100% כותנה עם דוגמה מודפסת.
-      כוללת חוטים, מפה, הוראות ומחט – הכל בפנים.
+    description: "ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחי קיץ באדום וכחול.\nמפה 80×80 ס״מ, 100% כותנה עם דוגמה מודפסת.\nכוללת חוטים, מפה, הוראות ומחט – הכל בפנים."
   vog-tablecloth-pink:
     name: מפת רקמה – פרחים ורודים
     price: 160
@@ -115,10 +112,7 @@ variants:
     gallery:
       - /images/store/embroidery-tablecloth/vog-pink-detail.jpg
       - /images/store/embroidery-tablecloth/vog-pink-outline.jpg
-    description: >-
-      ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחים ורודים.
-      מפה 80×80 ס"מ, 100% כותנה עם דוגמה מודפסת.
-      כוללת חוטים, מפה, הוראות ומחט – הכל בפנים.
+    description: "ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחים ורודים.\nמפה 80×80 ס״מ, 100% כותנה עם דוגמה מודפסת.\nכוללת חוטים, מפה, הוראות ומחט – הכל בפנים."
 ---
 
 ערכות רקמה מוכנות ומפנקות מבית DMC, VOG, Djeco ו-Canevas Fatal – כל אחת עם אופי משלה.

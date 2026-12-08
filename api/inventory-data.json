@@ -50,6 +50,9 @@
         },
         "type-9": {
           "stock": 1
+        },
+        "botanical-embroidery-khounnoraj": {
+          "stock": 1
         }
       }
     },
@@ -259,6 +262,9 @@
         "prym-pinking": {
           "stock": 1,
           "preorder": true
+        },
+        "dmc-marbleized-95": {
+          "stock": 1
         }
       }
     },
@@ -274,6 +280,13 @@
       "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י לבבות ירוקים",
+      "price": 30
+    },
+    "scrunchie-mishbatzot-bezh-rikma-regular": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י משבצות בז׳ עם רקמת פרחים",
       "price": 30
     },
     "scrunchie-mishbatzot-kachol-lavan-fancy": {
@@ -338,6 +351,13 @@
       "limitedStock": true,
       "name": "סקראנצ'י פרחים אדום",
       "price": 45
+    },
+    "scrunchie-prachim-al-shechor-regular": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פרחים על שחור",
+      "price": 30
     },
     "scrunchie-prachim-kecholim": {
       "stock": 0,

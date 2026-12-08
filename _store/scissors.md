@@ -91,6 +91,15 @@ variants:
       - /images/store/scissors/prym-pinking-open.jpg
       - /images/store/scissors/prym-pinking-pack.jpg
     description: "מספרי זיג זג כלליות של Prym, באורך 22 ס״מ.\nהלהבים המשוננים חותכים בד בגימור דקורטיבי ומונעים התפרמות של קצוות הבד — מושלמות לגימור בדים, לבד, נייר ועור דק.\nלהבי Stainless Steel וידיות אפורות נוחות לאחיזה."
+  dmc-marbleized-95:
+    name: מספרי רקמה DMC משוישות אדום־שחור 9.5 ס״מ
+    price: 75
+    stock: 1
+    image: /images/store/scissors/dmc-marbleized-front.jpg
+    gallery:
+      - /images/store/scissors/dmc-marbleized-back.jpg
+      - /images/store/scissors/dmc-marbleized-detail.jpg
+    description: "מספרי רקמה של DMC עם ידיות משוישות בגווני אדום ושחור.\nאורך 9.5 ס״מ (3¾ אינץ׳), להבי פלדה חדים ומדויקים — נוחות לחיתוך חוטי רקמה ועבודות עדינות.\nמיוצרות באיטליה."
 ---
 
 מספרי רקמה של DMC, Singer, Bohin, Victorinox ו-Prym — עגולות 9 ס״מ, מספרי ציפור, הזוג המלכותי ומספרי זיג זג 22 ס״מ.

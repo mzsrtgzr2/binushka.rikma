@@ -143,6 +143,18 @@
           "/images/store/embroidery-books/screenshot-2026-09-26-at-13-11-53-mui8gwqf.jpg",
           "/images/store/embroidery-books/screenshot-2026-09-26-at-13-11-34-mui8ne4o.jpg"
         ]
+      },
+      "botanical-embroidery-khounnoraj": {
+        "name": "Embroidery – רקמה בוטנית מודרנית מאת Arounna Khounnoraj",
+        "price": 195,
+        "image": "/images/store/embroidery-books/embroidery-botanical-khounnoraj-cover.jpg",
+        "description": "ספר יפהפה של Arounna Khounnoraj שמציג רקמה בוטנית בסגנון מודרני, נקי ומלא השראה.\nבספר תמצאי מדריך תכים מלא, פרויקטים צעד־אחר־צעד והמון רעיונות לצמחים, עלים ופרחים — מהרקמות הקטנות ועד קומפוזיציות גדולות.\nמתאים גם למי שרק מתחילה לרקום.\n\nשפה: אנגלית",
+        "stock": 1,
+        "gallery": [
+          "/images/store/embroidery-books/embroidery-botanical-stitch-directory.jpg",
+          "/images/store/embroidery-books/embroidery-botanical-page.jpg",
+          "/images/store/embroidery-books/embroidery-botanical-purse-page.jpg"
+        ]
       }
     },
     "variant_order": [
@@ -155,6 +167,7 @@
       "type-8",
       "type-9",
       "365",
+      "botanical-embroidery-khounnoraj",
       "380"
     ],
     "category": "books"
@@ -576,6 +589,17 @@
           "/images/store/scissors/prym-pinking-open.jpg",
           "/images/store/scissors/prym-pinking-pack.jpg"
         ]
+      },
+      "dmc-marbleized-95": {
+        "name": "מספרי רקמה DMC משוישות אדום־שחור 9.5 ס״מ",
+        "price": 75,
+        "image": "/images/store/scissors/dmc-marbleized-front.jpg",
+        "description": "מספרי רקמה של DMC עם ידיות משוישות בגווני אדום ושחור.\nאורך 9.5 ס״מ (3¾ אינץ׳), להבי פלדה חדים ומדויקים — נוחות לחיתוך חוטי רקמה ועבודות עדינות.\nמיוצרות באיטליה.",
+        "stock": 1,
+        "gallery": [
+          "/images/store/scissors/dmc-marbleized-back.jpg",
+          "/images/store/scissors/dmc-marbleized-detail.jpg"
+        ]
       }
     },
     "variant_order": [
@@ -586,6 +610,7 @@
       "victorinox",
       "singer-pro-95",
       "prym-pinking",
+      "dmc-marbleized-95",
       "type-3",
       "singer"
     ],
@@ -598,6 +623,11 @@
   },
   "scrunchie-lavavot-yerukim": {
     "name": "סקראנצ'י לבבות ירוקים",
+    "price": 30,
+    "category": "scrunchies-gallery"
+  },
+  "scrunchie-mishbatzot-bezh-rikma-regular": {
+    "name": "סקראנצ'י משבצות בז׳ עם רקמת פרחים",
     "price": 30,
     "category": "scrunchies-gallery"
   },
@@ -644,6 +674,11 @@
   "scrunchie-prachim-adumim": {
     "name": "סקראנצ'י פרחים אדום",
     "price": 45,
+    "category": "scrunchies-gallery"
+  },
+  "scrunchie-prachim-al-shechor-regular": {
+    "name": "סקראנצ'י פרחים על שחור",
+    "price": 30,
     "category": "scrunchies-gallery"
   },
   "scrunchie-prachim-kecholim": {

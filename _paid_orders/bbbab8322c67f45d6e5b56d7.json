@@ -1,0 +1,12 @@
+{
+  "orderId": "bbbab8322c67f45d6e5b56d7",
+  "documentId": "d63bafaf-9823-486d-b27c-7087b7921263",
+  "amount": 330,
+  "purchases": [
+    {
+      "slug": "gift-card",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-08T17:21:39.892Z"
+}

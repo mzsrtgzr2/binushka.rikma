@@ -95,6 +95,30 @@ variants:
       - /images/store/canevas-fatal/outdoor-chilling-contents.jpg
       - /images/store/canevas-fatal/outdoor-chilling-detail.jpg
     description: "ערכת רקמת גובלן צרפתית – איור של Mameko Maeda, מבית Canevas Fatal.\nכל החומרים בפנים: בד קנבס כותנה, 6 גווני חוט DMC מותאמים, מחט גובלן של Bohin וחוברת הוראות מאוירת.\nהתוצר הסופי בגודל 15×20 ס\"מ.\nמה שמיוחד במותג: אפס שימוש ב-AI – כל היצירות של יוצרים מקומיים צרפתיים, כולל הרקמת שמלמדת איך לרקום."
+  vog-tablecloth-summer:
+    name: מפת רקמה – פרחי קיץ
+    price: 160
+    stock: 1
+    image: /images/store/embroidery-tablecloth/vog-summer-front.jpg
+    gallery:
+      - /images/store/embroidery-tablecloth/vog-summer-outline.jpg
+      - /images/store/embroidery-tablecloth/vog-summer-detail.jpg
+    description: >-
+      ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחי קיץ באדום וכחול.
+      מפה 80×80 ס״מ, 100% כותנה עם דוגמה מודפסת.
+      כוללת חוטים, מפה, הוראות ומחט – הכל בפנים.
+  vog-tablecloth-pink:
+    name: מפת רקמה – פרחים ורודים
+    price: 160
+    stock: 1
+    image: /images/store/embroidery-tablecloth/vog-pink-front.jpg
+    gallery:
+      - /images/store/embroidery-tablecloth/vog-pink-detail.jpg
+      - /images/store/embroidery-tablecloth/vog-pink-outline.jpg
+    description: >-
+      ערכת רקמה שהיא מפה מבית VOG – דוגמת פרחים ורודים.
+      מפה 80×80 ס"מ, 100% כותנה עם דוגמה מודפסת.
+      כוללת חוטים, מפה, הוראות ומחט – הכל בפנים.
 ---
 
 ערכות רקמה מוכנות ומפנקות מבית DMC, VOG, Djeco ו-Canevas Fatal – כל אחת עם אופי משלה.

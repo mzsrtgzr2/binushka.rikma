@@ -900,6 +900,28 @@
           "/images/store/canevas-fatal/outdoor-chilling-contents.jpg",
           "/images/store/canevas-fatal/outdoor-chilling-detail.jpg"
         ]
+      },
+      "vog-tablecloth-summer": {
+        "name": "מפת רקמה – פרחי קיץ",
+        "price": 160,
+        "image": "/images/store/embroidery-tablecloth/vog-summer-front.jpg",
+        "description": ">-",
+        "stock": 1,
+        "gallery": [
+          "/images/store/embroidery-tablecloth/vog-summer-outline.jpg",
+          "/images/store/embroidery-tablecloth/vog-summer-detail.jpg"
+        ]
+      },
+      "vog-tablecloth-pink": {
+        "name": "מפת רקמה – פרחים ורודים",
+        "price": 160,
+        "image": "/images/store/embroidery-tablecloth/vog-pink-front.jpg",
+        "description": ">-",
+        "stock": 1,
+        "gallery": [
+          "/images/store/embroidery-tablecloth/vog-pink-detail.jpg",
+          "/images/store/embroidery-tablecloth/vog-pink-outline.jpg"
+        ]
       }
     },
     "variant_order": [
@@ -910,6 +932,8 @@
       "bookmark-eiffel",
       "bookmark-chickens",
       "canevas-fatal-outdoor-chilling",
+      "vog-tablecloth-summer",
+      "vog-tablecloth-pink",
       "tablecloth-autumn"
     ],
     "category": "kits",

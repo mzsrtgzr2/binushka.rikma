@@ -1,11 +1,4 @@
 {
-  "workshop-dafna-13-1": {
-    "name": "בוקר פינוק לאמהות — ב13.1  עם דפנה קיפר מנשקו",
-    "price": 330,
-    "kind": "workshop",
-    "shipping": false,
-    "stock": 10
-  },
   "workshop-monthly-meeting": {
     "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",
     "price": 110,

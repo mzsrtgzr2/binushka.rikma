@@ -630,6 +630,13 @@
       "outOfStock": false,
       "limitedStock": false
     },
+    "workshop-lilach-10-2": {
+      "name": "בוקר פינוק לאמהות — ב10.2 עם לילך בן דרור",
+      "price": 330,
+      "stock": 10,
+      "outOfStock": false,
+      "limitedStock": false
+    },
     "workshop-mothers-march-27": {
       "name": "רקמה לאימהות בחופשת לידה — ימי שני החל מה1 במרץ",
       "price": 1090,

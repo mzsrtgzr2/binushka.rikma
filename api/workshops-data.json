@@ -1,4 +1,11 @@
 {
+  "workshop-lilach-10-2": {
+    "name": "בוקר פינוק לאמהות — ב10.2 עם לילך בן דרור",
+    "price": 330,
+    "kind": "workshop",
+    "shipping": false,
+    "stock": 10
+  },
   "workshop-monthly-meeting": {
     "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",
     "price": 110,

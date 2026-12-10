@@ -1,0 +1,12 @@
+{
+  "orderId": "d16a06ae7ef83e2f0591c2b5",
+  "documentId": "88f299ad-3731-4726-8d70-2dfb5e9f6081",
+  "amount": 330,
+  "purchases": [
+    {
+      "slug": "workshop-rehovot-22-1",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-10T09:30:20.361Z"
+}

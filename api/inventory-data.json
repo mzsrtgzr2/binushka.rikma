@@ -556,9 +556,9 @@
     "workshop-monthly-meeting": {
       "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",
       "price": 110,
-      "stock": 2,
+      "stock": 8,
       "outOfStock": false,
-      "limitedStock": true
+      "limitedStock": false
     },
     "workshop-private-workshop": {
       "name": "סדנת רקמה פרטית — בזמן שמתאים לכם",

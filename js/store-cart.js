@@ -16,6 +16,17 @@
     byId[p.id] = p;
   });
 
+  var shippingConfig = null;
+  var shippingEl = document.getElementById('store-cart-shipping');
+  if (shippingEl) {
+    try {
+      shippingConfig = JSON.parse(shippingEl.textContent);
+    } catch (e) {
+      shippingConfig = null;
+    }
+  }
+  var FREE_OVER = shippingConfig ? Number(shippingConfig.freeOver) || 0 : 0;
+
   var STORAGE_KEY = 'binushka-store-cart-v1';
   var COUPON_KEY = 'binushka-coupon-v1';
 
@@ -899,6 +910,10 @@
     empty: document.getElementById('store-cart-empty'),
     total: document.getElementById('store-cart-total'),
     checkout: document.getElementById('store-cart-checkout'),
+    progress: document.getElementById('store-cart-progress'),
+    progressText: document.getElementById('store-cart-progress-text'),
+    progressTrack: document.getElementById('store-cart-progress-track'),
+    progressFill: document.getElementById('store-cart-progress-fill'),
   };
 
   var headerHost = els.root && els.root.parentElement;
@@ -945,6 +960,34 @@
     document.body.classList.remove('store-cart-open');
   }
 
+  /* Progress toward the free-shipping threshold, on shippable items only
+     (a workshop-only cart hides the bar). */
+  function renderFreeShipping(cart, count) {
+    if (!els.progress) return;
+    var shippable = cartItems(cart).filter(function (item) {
+      return item.requiresShipping !== false;
+    });
+    if (!FREE_OVER || count === 0 || shippable.length === 0) {
+      els.progress.hidden = true;
+      return;
+    }
+    var subtotal = shippable.reduce(function (sum, item) {
+      return sum + item.price * item.quantity;
+    }, 0);
+    var remaining = Math.max(0, FREE_OVER - subtotal);
+    var reached = remaining === 0;
+    var pct = Math.max(3, Math.min(100, (subtotal / FREE_OVER) * 100));
+
+    els.progress.hidden = false;
+    els.progress.classList.toggle('is-reached', reached);
+    els.progressText.textContent = reached
+      ? 'הגעת למשלוח חינם 🎉'
+      : 'עוד ₪' + remaining + ' למשלוח חינם';
+    els.progressFill.style.width = pct + '%';
+    els.progressTrack.setAttribute('aria-valuemax', String(FREE_OVER));
+    els.progressTrack.setAttribute('aria-valuenow', String(Math.min(subtotal, FREE_OVER)));
+  }
+
   function renderWidget() {
     if (!els.root) return;
     var cart = loadCart();
@@ -955,6 +998,7 @@
     els.count.hidden = count === 0;
     els.total.textContent = '₪' + total;
     els.empty.hidden = count > 0;
+    renderFreeShipping(cart, count);
     els.checkout.classList.toggle('is-ready', count > 0);
     if (count === 0) {
       els.checkout.setAttribute('aria-disabled', 'true');

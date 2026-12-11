@@ -40,6 +40,13 @@ test('applyFlags updates booleans and adds missing keys', () => {
   assert.match(next, /body/);
 });
 
+test('applyFlags keeps an explicitly indexable hidden page out of noindex', () => {
+  const page = `---\ntitle: סקראנצ'יז\nhide: true\nindexable: true\n---\n\nbody\n`;
+  const next = admin.applyFlags(page, { hide: true });
+  assert.doesNotMatch(next, /noindex: true/);
+  assert.doesNotMatch(next, /sitemap: false/);
+});
+
 test('applyFlags writes preorder so sold-out items stay orderable', () => {
   const next = admin.applyFlags(FOX, {
     out_of_stock: true,

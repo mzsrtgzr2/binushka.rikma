@@ -56,8 +56,7 @@ out_of_stock: false
 limited_stock: false
 limited_edition: false
 preorder: false
-noindex: true
-sitemap: false
+indexable: true
 gallery:
   - /images/scrunchies/06.jpeg
   - /images/scrunchies/01.jpeg

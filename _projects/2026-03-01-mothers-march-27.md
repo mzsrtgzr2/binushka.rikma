@@ -39,7 +39,7 @@ hide: false
 location: "אייזנברג, רחובות"
 last_places: false
 category: mothers
-cart_price: 1090
+cart_price: 1290
 spots: 8
 filter_months:
   - "03"

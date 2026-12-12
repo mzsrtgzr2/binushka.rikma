@@ -637,6 +637,13 @@
       "outOfStock": false,
       "limitedStock": false
     },
+    "workshop-rehovot-19-2": {
+      "name": "סדנת רקמה של שישי בבוקר — ב19.2 ברחובות",
+      "price": 330,
+      "stock": 7,
+      "outOfStock": false,
+      "limitedStock": false
+    },
     "workshop-mothers-march-27": {
       "name": "רקמה לאימהות בחופשת לידה — ימי שני החל מה1 במרץ",
       "price": 1290,

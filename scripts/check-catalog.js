@@ -36,6 +36,15 @@ if (!same(freshCatalog, dataCatalog)) errors.push('_data/catalog.json is stale �
 if (!same(freshWorkshops, workshops)) errors.push('api/workshops-data.json is stale — run node scripts/build-catalog.js');
 if (!same(freshWorkshops, dataWorkshops)) errors.push('_data/workshops.json is stale — run node scripts/build-catalog.js');
 
+/* Live stock snapshot feeds /api/prices. A paid order or admin save that
+ * forgets it makes the cart sell stock the page already shows as gone. */
+const inventory = readJson('api/inventory-data.json');
+const freshInventory = store.buildPublicInventoryFromDirs(
+  path.join(root, '_store'),
+  path.join(root, '_projects')
+);
+if (!same(freshInventory, inventory.products)) errors.push('api/inventory-data.json is stale — run node scripts/build-catalog.js');
+
 /* Products */
 const productIds = Object.keys(catalog);
 if (productIds.length < MIN_PRODUCTS) errors.push(`only ${productIds.length} catalog products (expected at least ${MIN_PRODUCTS})`);

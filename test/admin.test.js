@@ -1645,3 +1645,35 @@ body
     global.fetch = originalFetch;
   }
 });
+
+test('decrementInventory stops when the order marker already exists', async () => {
+  const root = foxRoot();
+  fs.writeFileSync(
+    path.join(root, '_store', 'fox.md'),
+    `---
+title: רקמת שועל
+price: ₪220
+out_of_stock: false
+limited_stock: true
+stock: 2
+---
+
+body
+`
+  );
+  const first = await admin.decrementInventory(authEnv(root), [{ slug: 'fox', quantity: 1 }], {
+    recheck: async () => null,
+  });
+  assert.deepEqual(first.changed, ['fox']);
+
+  // Simulates a Morning retry landing while the first callback is still
+  // retrying the branch ref: the marker is already there, so no second decrement.
+  const second = await admin.decrementInventory(authEnv(root), [{ slug: 'fox', quantity: 1 }], {
+    recheck: async () => ({}),
+  });
+  assert.equal(second.duplicate, true);
+  assert.deepEqual(second.changed, undefined);
+  const product = admin.parseProduct('fox', fs.readFileSync(path.join(root, '_store', 'fox.md'), 'utf8'));
+  assert.equal(product.stock, 1);
+  fs.rmSync(root, { recursive: true, force: true });
+});

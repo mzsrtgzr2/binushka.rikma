@@ -1605,3 +1605,43 @@ body
     global.fetch = originalFetch;
   }
 });
+
+test('paid-order stock commit also refreshes the product catalog', async () => {
+  const io = require('../lib/admin/store-io');
+  const originalFetch = global.fetch;
+  global.fetch = async (url) => {
+    const href = String(url);
+    if (href.includes('/contents/api/inventory-data.json')) {
+      return githubFile(JSON.stringify({ products: { fox: { name: 'רקמת שועל', price: 220, stock: 2 } } }));
+    }
+    throw new Error('unexpected GitHub URL ' + href);
+  };
+  const env = { GITHUB_TOKEN: 'token', GITHUB_REPO: 'owner/repo', GITHUB_BRANCH: 'master' };
+  const before = `---
+title: רקמת שועל
+price: ₪220
+variants:
+  a:
+    name: A
+    price: 220
+    stock: 2
+---
+
+body
+`;
+  const after = before.replace('stock: 2', 'stock: 1');
+  try {
+    const files = await io.inventoryFilesForGithubCommit(
+      env,
+      { storeUpdates: { fox: after } },
+      { storeRaw: { fox: after } }
+    );
+    const paths = files.map((file) => file.path);
+    assert.ok(paths.includes('api/catalog-data.json'));
+    assert.ok(paths.includes('_data/catalog.json'));
+    const catalog = JSON.parse(files.find((file) => file.path === 'api/catalog-data.json').content);
+    assert.equal(catalog.fox.variants.a.stock, 1);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});

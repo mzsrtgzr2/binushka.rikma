@@ -122,7 +122,7 @@
         "price": 195,
         "image": "/images/store/embroidery-books/screenshot-2026-09-25-at-23-19-42-muhf0vex.jpg",
         "description": "ספר השראה והדרכה לרקמה בסגנון יפני נקי ומינימליסטי, עם מגוון דוגמאות דו־צבעוניות פשוטות ומקסימות.\nמתאים למי שאוהבת רקמה עכשווית, מדויקת ושקטה, ולמי שמחפשת פרויקטים קטנים שאפשר לשלב על בגדים, תיקי בד, כלי טקסטיל ועוד.\nכולל הסברים מלאים כמו בכל הספרים של יומיקו.\nספר שכיף לדפדף בו גם כשלא מחפשים פרויקט ספציפי ופשוט לקבל חשק לרקום.",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/embroidery-books/screenshot-2026-09-25-at-23-33-22-muhf4wfb.jpg",
           "/images/store/embroidery-books/screenshot-2026-09-26-at-13-08-03-mui8agq4.jpg",
@@ -149,7 +149,7 @@
         "price": 195,
         "image": "/images/store/embroidery-books/embroidery-botanical-khounnoraj-cover.jpg",
         "description": "ספר יפהפה של Arounna Khounnoraj שמציג רקמה בוטנית בסגנון מודרני, נקי ומלא השראה.\nבספר תמצאי מדריך תכים מלא, פרויקטים צעד־אחר־צעד והמון רעיונות לצמחים, עלים ופרחים — מהרקמות הקטנות ועד קומפוזיציות גדולות.\nמתאים גם למי שרק מתחילה לרקום.\n\nשפה: אנגלית",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/embroidery-books/embroidery-botanical-stitch-directory.jpg",
           "/images/store/embroidery-books/embroidery-botanical-page.jpg",
@@ -164,11 +164,11 @@
       "type-3",
       "type-4",
       "type-7",
-      "type-8",
       "type-9",
       "365",
-      "botanical-embroidery-khounnoraj",
-      "380"
+      "380",
+      "type-8",
+      "botanical-embroidery-khounnoraj"
     ],
     "category": "books"
   },

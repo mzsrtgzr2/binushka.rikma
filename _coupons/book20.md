@@ -6,7 +6,7 @@ active: true
 expires: 2026-12-12
 applies_to: category
 category: books
-uses: 1
+uses: 2
 note: "מבצע 20% ספרות"
 ---
 

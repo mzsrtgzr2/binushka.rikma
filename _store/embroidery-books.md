@@ -87,7 +87,7 @@ variants:
   type-8:
     name: רקמה יפנית מודרנית בשני צבעים מאת יומיקו
     price: 195
-    stock: 1
+    stock: 0
     image: /images/store/embroidery-books/screenshot-2026-09-25-at-23-19-42-muhf0vex.jpg
     gallery:
       - /images/store/embroidery-books/screenshot-2026-09-25-at-23-33-22-muhf4wfb.jpg
@@ -123,7 +123,7 @@ variants:
   botanical-embroidery-khounnoraj:
     name: Embroidery – רקמה בוטנית מודרנית מאת Arounna Khounnoraj
     price: 195
-    stock: 1
+    stock: 0
     image: /images/store/embroidery-books/embroidery-botanical-khounnoraj-cover.jpg
     gallery:
       - /images/store/embroidery-books/embroidery-botanical-stitch-directory.jpg

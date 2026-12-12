@@ -1,0 +1,19 @@
+{
+  "orderId": "9cf614f50f41c5a0f9d8160e",
+  "documentId": "4c687da0-8f6e-4a47-8a26-f7dc1a2e5313",
+  "amount": 327,
+  "purchases": [
+    {
+      "slug": "embroidery-books",
+      "quantity": 1,
+      "variant": "botanical-embroidery-khounnoraj"
+    },
+    {
+      "slug": "embroidery-books",
+      "quantity": 1,
+      "variant": "type-8"
+    }
+  ],
+  "paidAt": "2026-12-12T11:34:48.748Z",
+  "coupon": "BOOK20"
+}

@@ -193,9 +193,13 @@ layout: default
                 {% if v_preorder %}הזמיני מראש{% else %}הוסיפי לסל{% endif %}
               </button>
               {% if v_sold_out %}
-              {% include newsletter-notify-button.html intent="restock" source="product_variant" analytics="newsletter_restock" waitlist_kind="restock" waitlist_slug=page.slug waitlist_title=page.title %}
+              {% capture variant_waitlist_title %}{{ page.title }} — {{ v.name }}{% endcapture %}
+              {% capture variant_waitlist_slug %}{{ page.slug }}-{{ vid }}{% endcapture %}
+              {% include newsletter-notify-button.html intent="restock" source="product_variant" analytics="newsletter_restock" waitlist_kind="restock" waitlist_slug=variant_waitlist_slug waitlist_title=variant_waitlist_title %}
               {% else %}
-              {% include newsletter-notify-button.html intent="restock" source="product_variant" analytics="newsletter_restock" waitlist_kind="restock" waitlist_slug=page.slug waitlist_title=page.title hide="1" %}
+              {% capture variant_waitlist_title %}{{ page.title }} — {{ v.name }}{% endcapture %}
+              {% capture variant_waitlist_slug %}{{ page.slug }}-{{ vid }}{% endcapture %}
+              {% include newsletter-notify-button.html intent="restock" source="product_variant" analytics="newsletter_restock" waitlist_kind="restock" waitlist_slug=variant_waitlist_slug waitlist_title=variant_waitlist_title hide="1" %}
               {% endif %}
 
             </article>

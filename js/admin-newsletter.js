@@ -682,7 +682,6 @@
         '<span class="admin-waitlist__count">' + group.entries.length + '</span>' +
         '</div>' +
         '<p class="admin-waitlist__meta">' + escapeHtml(waitlistKindLabel(group.kind)) +
-        (group.name && group.kind !== 'workshop' ? ' · ' + escapeHtml(group.name) : '') +
         '</p>' +
         waitlistWhen(group);
 

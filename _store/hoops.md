@@ -29,10 +29,11 @@ variants:
   oval-16x10cm:
     name: אובאלי 16X10 ס״מ
     price: 35
+    stock: 1
     image: /images/store/oval-hoop/screenshot-2026-09-23-at-18-49-00-muea6x4t.jpg
     gallery:
       - /images/store/oval-hoop/screenshot-2026-09-23-at-18-41-15-muea6x4s.jpg
-    description: חישוק אובאלי מעץ בוק איכותי.
+    description: "חישוק אובאלי מעץ בוק איכותי.\nאחרון במלאי!"
   oval-21x13cm:
     name: אובאלי 21X13 ס״מ
     price: 35
@@ -61,7 +62,7 @@ variants:
   house-flex:
     name: חישוק בצורת בית — גמיש דמוי עץ
     price: 40
-    stock: 2
+    stock: 1
     image: /images/store/hoops/house-flex-fabric.jpg
     gallery:
       - /images/store/hoops/house-flex-front.jpg
@@ -70,7 +71,7 @@ variants:
       - /images/store/hoops/house-flex-detail.jpg
       - /images/store/hoops/house-flex-clasp.jpg
       - /images/store/hoops/house-flex-hinge.jpg
-    description: "חישוק בצורת בית, גמיש עם מראה של עץ — קל ונוח למותח עליו בד ולעבוד איתו ביד.\nגודל 18.5X14.5 ס״מ.\nבגלל הגמישות שלו הוא גם נוח לתלייה על הקיר אחרי שסיימת.\nיש 2 יחידות במלאי."
+    description: "חישוק בצורת בית, גמיש עם מראה של עץ — קל ונוח למותח עליו בד ולעבוד איתו ביד.\nגודל 18.5X14.5 ס״מ.\nבגלל הגמישות שלו הוא גם נוח לתלייה על הקיר אחרי שסיימת.\nאחרון במלאי!"
 ---
 
 חישוקי רקמה מעץ אשוח של VOG, בשבעה גדלים וצורות.

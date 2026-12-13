@@ -162,7 +162,7 @@
           "stock": 2
         },
         "oval-16x10cm": {
-          "stock": null
+          "stock": 1
         },
         "oval-21x13cm": {
           "stock": null
@@ -171,7 +171,7 @@
           "stock": 3
         },
         "house-flex": {
-          "stock": 2
+          "stock": 1
         }
       }
     },

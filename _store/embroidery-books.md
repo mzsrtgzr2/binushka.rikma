@@ -20,7 +20,7 @@ variants:
     gallery:
       - /images/store/embroidery-books/screenshot-2026-09-23-at-22-29-44-muei03em.jpg
       - /images/store/embroidery-books/screenshot-2026-09-26-at-13-54-43-mui9x0mx.jpg
-    description: "הספר האחרון שקניתי והוא פשוט מטריף.\nהרבה השראה ורקמות מצחיקות של חתולים בכל מיני תנוחות של חתולים.\nתהנו. יש רק אחד :)\nאת הרקמה בתמונה השנייה רקמה נעמה בחוג לרוקמות מנוסות אצלי ברחובות."
+    description: "הספר האחרון שקניתי והוא פשוט מטריף.\nהרבה השראה ורקמות מצחיקות של חתולים בכל מיני תנוחות של חתולים.\nתהנו. יש רק אחד  🙂\nאת הרקמה בתמונה השנייה רקמה נעמה בחוג לרוקמות מנוסות אצלי ברחובות."
   type-6:
     name: רקמות החיים ויום יום על פי יומיקו
     price: 195
@@ -119,7 +119,7 @@ variants:
       - /images/store/embroidery-books/screenshot-2026-09-24-at-18-50-33-mufplh69.jpg
       - /images/store/embroidery-books/screenshot-2026-09-24-at-17-30-06-mufplh6b.jpg
       - /images/store/embroidery-books/screenshot-2026-09-24-at-17-30-16-mufplh6c.png
-    description: "ספר מתוק של סטף ארנולד, כנראה הנמכר ביותר אצלי.\nמאוד קליל, נגיש ומובן.\nכולל בסוף הספר תבנית לצייר על הבד את החלוקה ל12 חודשים :)"
+    description: "ספר מתוק של סטף ארנולד, כנראה הנמכר ביותר אצלי.\nמאוד קליל, נגיש ומובן.\nכולל בסוף הספר תבנית לצייר על הבד את החלוקה ל12 חודשים  🙂"
   botanical-embroidery-khounnoraj:
     name: Embroidery – רקמה בוטנית מודרנית מאת Arounna Khounnoraj
     price: 195

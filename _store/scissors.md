@@ -17,7 +17,7 @@ variants:
   bohin-leopard-classic:
     name: מספרי רקמה Bohin מנומרות קלאסיות 9 ס"מ
     price: 75
-    stock: 2
+    stock: 1
     image: /images/store/scissors/bohin-leopard-classic-card.jpg
     gallery:
       - /images/store/scissors/bohin-leopard-classic-card-back.jpg

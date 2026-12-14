@@ -1,4 +1,11 @@
 {
+  "workshop-hosting-02-04": {
+    "name": "סדנה מעשית לאירוח, אפייה והכנות מראש — ב2.4 שישי בבוקר",
+    "price": 500,
+    "kind": "workshop",
+    "shipping": false,
+    "stock": 10
+  },
   "workshop-lilach-10-2": {
     "name": "בוקר פינוק לאמהות — ב10.2 עם לילך בן דרור",
     "price": 330,

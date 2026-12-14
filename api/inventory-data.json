@@ -657,6 +657,13 @@
       "stock": null,
       "outOfStock": false,
       "limitedStock": false
+    },
+    "workshop-hosting-02-04": {
+      "name": "סדנה מעשית לאירוח, אפייה והכנות מראש — ב2.4 שישי בבוקר",
+      "price": 500,
+      "stock": 10,
+      "outOfStock": false,
+      "limitedStock": false
     }
   }
 }

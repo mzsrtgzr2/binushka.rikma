@@ -215,8 +215,9 @@
   }
 
   /** Customer-facing limited-stock copy: last unit vs low stock. */
-  function limitedStockLabel(stock, workshop) {
+  function limitedStockLabel(stock, workshop, numbered) {
     if (workshop) return stock === 1 ? 'מקום אחרון' : 'מקומות אחרונים';
+    if (numbered && stock <= 2) return stock + ' במלאי';
     if (stock === 1) return 'אחרון במלאי';
     return 'מלאי מוגבל';
   }
@@ -446,7 +447,8 @@
       el.textContent = 'הזמיני מראש';
     } else {
       el.className = base + 'limited-stock-text';
-      el.textContent = limitedStockLabel(stock, false);
+      var numbered = Boolean(host.closest('[data-product-category="books"]'));
+      el.textContent = limitedStockLabel(stock, false, numbered);
     }
     var price = host.querySelector('.store-variant__price, .scrunchies-variant__price');
     if (price && price.parentNode === host) {

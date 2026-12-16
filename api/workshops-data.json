@@ -18,7 +18,7 @@
     "price": 110,
     "kind": "workshop",
     "shipping": false,
-    "stock": 8,
+    "stock": 7,
     "variants": {
       "5": {
         "name": "5 שיעורים",

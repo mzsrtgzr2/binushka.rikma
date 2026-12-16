@@ -80,15 +80,15 @@
     },
     "fabrics": {
       "stock": null,
-      "outOfStock": false,
+      "outOfStock": true,
       "limitedStock": false,
       "name": "ריבועי בד לרקמה",
       "variants": {
         "type-1": {
-          "stock": 95
+          "stock": 0
         },
         "type-2": {
-          "stock": 94
+          "stock": 0
         },
         "type-3": {
           "stock": null

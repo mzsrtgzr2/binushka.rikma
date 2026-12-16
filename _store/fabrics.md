@@ -15,13 +15,13 @@ variants:
   type-1:
     name: דריל צבע לבן
     price: 10
-    stock: 95
+    stock: 0
     image: /images/store/fabrics/screenshot-2026-09-24-at-15-38-17-mufir18h.jpg
     description: "גודל ריבוע לפחות 25*25 ס״מ"
   type-2:
     name: דריל צבע טבעי - קרם
     price: 10
-    stock: 94
+    stock: 0
     image: /images/store/fabrics/screenshot-2026-09-24-at-15-38-09-mufir18i.jpg
     description: "גודל ריבוע לפחות 25*25 ס״מ"
   type-3:
@@ -35,5 +35,5 @@ variants:
 ---
 
 ריבוע בד לרקמה בגודל 25×25 ס״מ לפחות, בגזירה ידנית.
-זמין בדריל לבן, דריל בגוון קרם טבעי, ובפשתן גולמי.
+זמין בפשתן גולמי (דריל לבן וקרם אזלו מהמלאי).
 מתאים לרקמה חופשית, למותיחה על חישוק, ולמי שרוצה להתחיל פרויקט בלי לקנות גליל בד שלם.

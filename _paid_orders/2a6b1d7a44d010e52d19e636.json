@@ -1,0 +1,12 @@
+{
+  "orderId": "2a6b1d7a44d010e52d19e636",
+  "documentId": "acfcb880-cc84-4b1c-98f5-aa2d392539f1",
+  "amount": 330,
+  "purchases": [
+    {
+      "slug": "voucher-gift",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-16T11:46:10.627Z"
+}

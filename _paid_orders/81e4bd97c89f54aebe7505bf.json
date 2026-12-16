@@ -1,0 +1,12 @@
+{
+  "orderId": "81e4bd97c89f54aebe7505bf",
+  "documentId": "1b5f0c83-ac63-4459-932f-86d51b3b51e6",
+  "amount": 110,
+  "purchases": [
+    {
+      "slug": "workshop-monthly-meeting",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-16T16:48:08.750Z"
+}

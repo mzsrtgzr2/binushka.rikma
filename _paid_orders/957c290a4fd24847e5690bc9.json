@@ -1,0 +1,12 @@
+{
+  "orderId": "957c290a4fd24847e5690bc9",
+  "documentId": "5088dda0-e6ea-4da5-a97b-d90d5f430fbe",
+  "amount": 500,
+  "purchases": [
+    {
+      "slug": "workshop-hosting-02-04",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-16T20:56:07.087Z"
+}

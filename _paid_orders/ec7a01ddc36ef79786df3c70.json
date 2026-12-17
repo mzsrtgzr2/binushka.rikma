@@ -1,0 +1,12 @@
+{
+  "orderId": "ec7a01ddc36ef79786df3c70",
+  "documentId": "972f5ae0-1aa7-45fe-af07-c0eda83dee59",
+  "amount": 330,
+  "purchases": [
+    {
+      "slug": "workshop-mothers-29-01-27",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-17T14:51:53.506Z"
+}

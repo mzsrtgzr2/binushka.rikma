@@ -1,0 +1,12 @@
+{
+  "orderId": "fb275be6e57aa549a8d32b2d",
+  "documentId": "eecb8d44-8c0d-41e0-b1cd-5f2116f9282c",
+  "amount": 660,
+  "purchases": [
+    {
+      "slug": "workshop-rehovot-19-2",
+      "quantity": 2
+    }
+  ],
+  "paidAt": "2026-12-17T17:56:34.664Z"
+}

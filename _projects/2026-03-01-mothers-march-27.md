@@ -43,7 +43,7 @@ cart_price: 1290
 spots: 8
 filter_months:
   - "03"
-order: 14
+order: 12
 ---
 
 ## פרטי הסדנה אמהות רוקמות

@@ -11,7 +11,7 @@ registration_full: false
 hide: false
 cart_price: 110
 spots: 4
-order: 4
+order: 2
 last_places: false
 hide_last_places: true
 hide_remaining_spots: true

@@ -567,32 +567,11 @@
       "outOfStock": false,
       "limitedStock": false
     },
-    "workshop-rehovot-04-12": {
-      "name": "סדנת רקמה של שישי בבוקר — ב18.12 ברחובות",
-      "price": 330,
-      "stock": 0,
-      "outOfStock": true,
-      "limitedStock": false
-    },
     "workshop-rehovot-09-10": {
       "name": "בוקר קרושה ומאפה — 8.1 שישי בבוקר",
       "price": 330,
       "stock": 5,
       "outOfStock": false,
-      "limitedStock": false
-    },
-    "workshop-mothers-7-12": {
-      "name": "רקמה לאימהות בחופשת לידה — ימי שני החל מה7 בדצמבר",
-      "price": 1090,
-      "stock": 0,
-      "outOfStock": true,
-      "limitedStock": false
-    },
-    "workshop-mothers-16-12": {
-      "name": "בוקר פינוק לאמהות — ב16.12 עם שירלי אבנון קרייזל",
-      "price": 330,
-      "stock": 0,
-      "outOfStock": true,
       "limitedStock": false
     },
     "workshop-mothers-30-12": {

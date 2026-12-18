@@ -237,7 +237,7 @@ test('generated workshop snapshots stay in sync with each other', () => {
 });
 
 test('bookable workshops from markdown are in the checkout catalog', () => {
-  const workshop = PRODUCTS['workshop-rehovot-04-12'];
+  const workshop = PRODUCTS['workshop-rehovot-22-1'];
   assert.equal(workshop.kind, 'workshop');
   assert.equal(workshop.price, 330);
   assert.equal(workshop.requiresShipping, false);

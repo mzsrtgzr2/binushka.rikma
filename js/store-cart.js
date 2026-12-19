@@ -29,6 +29,20 @@
 
   var STORAGE_KEY = 'binushka-store-cart-v1';
   var COUPON_KEY = 'binushka-coupon-v1';
+  var HEBREW_MONTHS = [
+    'ינואר',
+    'פברואר',
+    'מרץ',
+    'אפריל',
+    'מאי',
+    'יוני',
+    'יולי',
+    'אוגוסט',
+    'ספטמבר',
+    'אוקטובר',
+    'נובמבר',
+    'דצמבר'
+  ];
 
   function track(method, a, b, c) {
     if (!window.Analytics || typeof Analytics[method] !== 'function') return;
@@ -39,10 +53,14 @@
   function lineForAnalytics(id, extra, quantity) {
     var p = byId[id];
     if (!p) return null;
-    var variant = p.variants && extra ? p.variants[extra] : null;
+    var variant = p.variants && extra ? variantRow(p, extra) : null;
+    var resolvedMonth = p.variants && extra ? resolveVariant(p, extra) : null;
+    var monthName = resolvedMonth && resolvedMonth.month ? monthLabel(p, resolvedMonth.month) : '';
     return {
       id: id,
-      name: variant && p.kind === 'workshop' ? p.name + ' — ' + variant.name : variant ? variant.name : p.name,
+      name: variant && p.kind === 'workshop'
+        ? p.name + ' — ' + variant.name + (monthName ? ' · ' + monthName : '')
+        : variant ? variant.name : p.name,
       price: linePrice(p, extra),
       quantity: quantity || 1,
       variant: p.variants ? extra : undefined,
@@ -132,13 +150,53 @@
   }
 
   function validVariant(p, variant) {
-    return !!(p && p.variants && variant && p.variants[variant] && Number(p.variants[variant].price) > 0);
+    var row = p && p.variants && variant ? variantRow(p, variant) : null;
+    return !!(row && Number(row.price) > 0);
   }
 
   function linePrice(p, extra) {
     if (p.variable) return Number(extra);
-    if (p.variants && extra && p.variants[extra]) return Number(p.variants[extra].price);
+    var row = p.variants && extra ? variantRow(p, extra) : null;
+    if (row) return Number(row.price);
     return p.price;
+  }
+
+  /**
+   * Resolve a cart variant id. Workshop single-session packs may carry the
+   * chosen month as `<variant>--YYYY-MM`; the price and places come from the
+   * base variant.
+   */
+  function resolveVariant(p, variant) {
+    if (!p || !p.variants || !variant) return null;
+    if (p.variants[variant]) return { id: variant, month: null };
+    var match = String(variant).match(/^(.+?)--(\d{4})-(0[1-9]|1[0-2])$/);
+    if (!match || !p.variants[match[1]]) return null;
+    var monthId = match[2] + '-' + match[3];
+    if (p.monthChoice && p.monthChoice.months && p.monthChoice.months.length) {
+      var allowed = p.monthChoice.months.some(function (month) {
+        return month && month.id === monthId;
+      });
+      if (!allowed) return null;
+    }
+    return { id: match[1], month: monthId };
+  }
+
+  function variantRow(p, variant) {
+    var resolved = resolveVariant(p, variant);
+    return resolved ? p.variants[resolved.id] : null;
+  }
+
+  function monthLabel(p, monthId) {
+    if (p && p.monthChoice && p.monthChoice.months) {
+      for (var i = 0; i < p.monthChoice.months.length; i++) {
+        var row = p.monthChoice.months[i];
+        if (row && row.id === monthId) return row.name || '';
+      }
+    }
+    var parts = String(monthId || '').split('-');
+    var index = Number(parts[1]) - 1;
+    if (!Number.isInteger(index) || index < 0 || index > 11) return '';
+    return HEBREW_MONTHS[index];
   }
 
   function cartCount(cart) {
@@ -166,12 +224,16 @@
         if (p.variants && !validVariant(p, parsed.variant)) return null;
         var extra = cartExtra(parsed);
         var price = linePrice(p, extra);
-        var variant = p.variants && parsed.variant ? p.variants[parsed.variant] : null;
+        var resolved = p.variants && parsed.variant ? resolveVariant(p, parsed.variant) : null;
+        var variant = resolved ? p.variants[resolved.id] : null;
+        var chosenMonthLabel = resolved && resolved.month ? monthLabel(p, resolved.month) : '';
         return {
           id: parsed.id,
           key: key,
           quantity: cart[key],
-          name: variant && p.kind === 'workshop' ? p.name + ' — ' + variant.name : variant ? variant.name : p.name,
+          name: variant && p.kind === 'workshop'
+            ? p.name + ' — ' + variant.name + (chosenMonthLabel ? ' · ' + chosenMonthLabel : '')
+            : variant ? variant.name : p.name,
           price: price,
           amount: p.variable ? parsed.amount : undefined,
           variant: parsed.variant || undefined,
@@ -225,8 +287,9 @@
   function availableStock(p, variantId) {
     if (!p) return 0;
     if (hasPerVariantStock(p)) {
-      if (!variantId || !p.variants[variantId]) return 0;
-      var row = p.variants[variantId];
+      var resolvedStock = resolveVariant(p, variantId);
+      if (!resolvedStock) return 0;
+      var row = p.variants[resolvedStock.id];
       if (typeof row.stock === 'number') {
         if (row.stock <= 0 && (p.preorder || row.preorder)) return Infinity;
         return row.stock;
@@ -243,7 +306,7 @@
 
   function variantPlaces(p, variantId) {
     if (!p || p.kind !== 'workshop') return 1;
-    var row = p.variants && variantId ? p.variants[variantId] : null;
+    var row = p.variants && variantId ? variantRow(p, variantId) : null;
     var n = Number(row && row.places);
     return n > 0 && Number.isInteger(n) ? n : 1;
   }
@@ -1099,9 +1162,41 @@
   };
 
   document.addEventListener('click', function (e) {
+    var monthChip = e.target.closest('[data-workshop-month]');
+    if (monthChip) {
+      e.preventDefault();
+      var monthPack = monthChip.closest('[data-workshop-month-pack]');
+      if (!monthPack) return;
+      monthPack.querySelectorAll('[data-workshop-month]').forEach(function (chip) {
+        var selected = chip === monthChip;
+        chip.setAttribute('aria-checked', selected ? 'true' : 'false');
+        chip.classList.toggle('is-selected', selected);
+      });
+      var monthBtn = monthPack.querySelector('[data-cart-requires-month]');
+      if (monthBtn) {
+        var base = monthBtn.getAttribute('data-cart-month-variant') || '';
+        monthBtn.setAttribute('data-cart-variant', base + '--' + monthChip.getAttribute('data-workshop-month'));
+        monthBtn.classList.remove('is-month-missing');
+      }
+      var monthHint = monthPack.querySelector('[data-workshop-month-hint]');
+      if (monthHint) monthHint.hidden = true;
+      return;
+    }
     var btn = e.target.closest('[data-cart-add]');
     if (btn) {
       e.preventDefault();
+      if (btn.hasAttribute('data-cart-requires-month')) {
+        var chosen = btn.getAttribute('data-cart-variant') || '';
+        if (chosen.indexOf('--') === -1) {
+          btn.classList.add('is-month-missing');
+          var pack = btn.closest('[data-workshop-month-pack]');
+          var hint = pack && pack.querySelector('[data-workshop-month-hint]');
+          if (hint) hint.hidden = false;
+          var firstChip = pack && pack.querySelector('[data-workshop-month]');
+          if (firstChip) firstChip.focus();
+          return;
+        }
+      }
       StoreCart.add(btn.getAttribute('data-cart-add'), btn);
     }
   });

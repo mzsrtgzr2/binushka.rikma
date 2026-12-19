@@ -83,6 +83,10 @@
         ,
         "variants": {{ wmeta.variants | jsonify }}
         {%- endif -%}
+        {%- if wmeta.monthChoice -%}
+        ,
+        "monthChoice": {{ wmeta.monthChoice | jsonify }}
+        {%- endif -%}
       }
       {%- assign first = false -%}
     {%- endif -%}

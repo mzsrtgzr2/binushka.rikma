@@ -43,6 +43,30 @@ registration_full: true
 hide: false
 cart_price: 330
 spots: 0`,
+  'fixture-months': `title: מפגשי בדיקה
+subtitle: אחת לחודש
+registration_full: false
+hide: false
+cart_price: 110
+spots: 6
+variants:
+  five:
+    name: 5 מפגשים
+    price: 500
+    places: 1
+  single:
+    name: מפגש אחד
+    price: 110
+    places: 1
+month_choice:
+  variant: single
+  months:
+    - id: "2030-01"
+      name: ינואר
+      date: שלישי 5.1
+    - id: "2030-02"
+      name: פברואר
+      date: שלישי 2.2`,
 };
 
 let installed = null;

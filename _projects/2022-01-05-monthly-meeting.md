@@ -37,6 +37,18 @@ variants:
     name: הרשמה לשיעור אחד
     price: 110
     places: 1
+month_choice:
+  variant: pack-2
+  months:
+    - id: "2027-01"
+      name: ינואר
+      date: שלישי 5.1
+    - id: "2027-02"
+      name: פברואר
+      date: שלישי 2.2
+    - id: "2027-03"
+      name: מרץ
+      date: שלישי 2.3
 ---
 
 ## פרטי מפגשי רקמה למנוסות

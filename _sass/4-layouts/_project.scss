@@ -284,6 +284,94 @@
     color: #067647;
   }
 
+  /* Single-session pack: pick the month before adding to the cart */
+  .workshop-booking__month-pack {
+    display: grid;
+    gap: 12px;
+  }
+
+  .workshop-month {
+    padding: 14px 16px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--background-alt-color);
+  }
+
+  .workshop-month__title {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--heading-font-color);
+  }
+
+  .workshop-month__options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .workshop-month__option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--background-color);
+    color: var(--heading-font-color);
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+
+    &:hover {
+      border-color: var(--brand-color);
+    }
+
+    &[aria-checked="true"] {
+      border-color: var(--brand-color);
+      background: var(--brand-color);
+      color: var(--dark);
+    }
+  }
+
+  .workshop-month__name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .workshop-month__date {
+    font-size: 12px;
+    line-height: 1.2;
+    opacity: .8;
+  }
+
+  .workshop-month__hint {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b42318;
+  }
+
+  .workshop-booking__pack.is-month-missing {
+    opacity: .55;
+  }
+
+  @media only screen and (max-width: $mobile) {
+    .workshop-month__options {
+      grid-template-columns: 1fr;
+    }
+
+    .workshop-month__option {
+      flex-direction: row;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+  }
+
   .workshop-booking__note {
     margin: 16px 0 0;
     font-size: 14px;

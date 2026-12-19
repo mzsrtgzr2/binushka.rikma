@@ -83,6 +83,8 @@ test.describe('catalog sweep', () => {
     await page.goto('/projects/monthly-meeting/');
     const add = page.locator('[data-cart-add="workshop-monthly-meeting"]').first();
     test.skip(!(await add.count()) || !(await add.isVisible()), 'workshop not open for booking');
+    const month = page.locator('[data-workshop-month]').first();
+    if (await month.count()) await month.click();
     await add.click();
 
     await page.goto('/checkout/');

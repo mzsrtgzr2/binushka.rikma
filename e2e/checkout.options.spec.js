@@ -127,7 +127,7 @@ test.describe('form options', () => {
   });
 
   test('a workshop-only cart has no shipping and no address', async ({ page }) => {
-    await openCheckout(page, { 'workshop-monthly-meeting:pack-2': 1 });
+    await openCheckout(page, { 'workshop-monthly-meeting:pack-2--2027-01': 1 });
     await expect(page.locator('#checkout-shipping')).toBeHidden();
     await expect(page.locator('#checkout-no-shipping')).toBeVisible();
     await expect(page.locator('#checkout-reuse-carton-group')).toBeHidden();

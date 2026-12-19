@@ -56,7 +56,29 @@
         </p>
         {% if workshop.variants %}
         <div class="workshop-booking__packs">
+          {% if page.month_choice and workshop.variants[page.month_choice.variant] %}
+          {%- assign month_pack = workshop.variants[page.month_choice.variant] -%}
+          <div class="workshop-booking__month-pack" data-workshop-month-pack>
+            <div class="workshop-month" data-workshop-month-picker>
+              <span class="workshop-month__title">לאיזה מפגש?</span>
+              <div class="workshop-month__options" role="radiogroup" aria-label="בחירת מפגש">
+                {% for month in page.month_choice.months %}
+                <button type="button" class="workshop-month__option" role="radio" aria-checked="false" data-workshop-month="{{ month.id }}">
+                  <span class="workshop-month__name">{{ month.name }}</span>
+                  <span class="workshop-month__date">{{ month.date }}</span>
+                </button>
+                {% endfor %}
+              </div>
+              <p class="workshop-month__hint" data-workshop-month-hint hidden>בחרי לאיזה מפגש את נרשמת</p>
+            </div>
+            <button type="button" class="button button--primary workshop-booking__pack" data-cart-add="{{ workshop_id }}" data-cart-variant="" data-cart-month-variant="{{ page.month_choice.variant }}" data-cart-requires-month="true" data-analytics="workshop_register_pack">
+              <span class="workshop-booking__pack-name">{{ month_pack.name }}</span>
+              <span class="workshop-booking__pack-price">₪{{ month_pack.price }}</span>
+            </button>
+          </div>
+          {% endif %}
           {% for pack in workshop.variants %}
+          {% if pack[0] == page.month_choice.variant %}{% continue %}{% endif %}
           {%- assign pack_places = pack[1].places | default: 1 -%}
           {%- assign pack_each = pack[1].price | plus: 0 -%}
           {%- if pack_places > 1 -%}

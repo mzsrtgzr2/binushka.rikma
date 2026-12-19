@@ -20,6 +20,7 @@ test('fixture workshops are built from markdown like the real ones', () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), [
     'workshop-fixture-few',
     'workshop-fixture-full',
+    'workshop-fixture-months',
     'workshop-fixture-pairs',
     'workshop-fixture-single',
   ]);
@@ -290,6 +291,33 @@ test('two singles cost more than the pair pack', () => {
   const two = buildOrder([{ id: 'workshop-fixture-pairs', quantity: 2, variant: 'one' }], 'none');
   assert.equal(two.total, 660);
   assert.equal(two.lines[0].places, 1);
+});
+
+test('a single monthly meeting carries the chosen month on the order line', () => {
+  assert.deepEqual(PRODUCTS['workshop-fixture-months'].monthChoice.months.map((m) => m.id), ['2030-01', '2030-02']);
+  const order = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 1, variant: 'single--2030-02' }],
+    'none'
+  );
+  assert.equal(order.error, undefined);
+  assert.equal(order.total, 110);
+  assert.equal(order.lines[0].price, 110);
+  assert.equal(order.lines[0].places, 1);
+  assert.match(order.lines[0].description, /פברואר/);
+
+  const missing = buildOrder([{ id: 'workshop-fixture-months', quantity: 1, variant: 'single' }], 'none');
+  assert.match(missing.error, /חודש/);
+
+  const unknown = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 1, variant: 'single--2030-05' }],
+    'none'
+  );
+  assert.equal(unknown.error, 'סוג לא תקין');
+
+  const fivePack = buildOrder([{ id: 'workshop-fixture-months', quantity: 1, variant: 'five' }], 'none');
+  assert.equal(fivePack.error, undefined);
+  assert.equal(fivePack.total, 500);
+  assert.doesNotMatch(fivePack.lines[0].description, /ינואר|פברואר/);
 });
 
 test('workshop packs count places, not cart units, against spots', () => {

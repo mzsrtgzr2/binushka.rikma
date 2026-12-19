@@ -199,6 +199,18 @@
     return HEBREW_MONTHS[index];
   }
 
+  /** Remaining places for a chosen month, or null when the month is untracked. */
+  function monthSpotsFor(p, variant) {
+    var resolved = resolveVariant(p, variant);
+    if (!resolved || !resolved.month || !p.monthChoice) return null;
+    var months = p.monthChoice.months || [];
+    for (var i = 0; i < months.length; i++) {
+      var row = months[i];
+      if (row && row.id === resolved.month && typeof row.spots === 'number') return row.spots;
+    }
+    return null;
+  }
+
   function cartCount(cart) {
     return Object.keys(cart).reduce(function (sum, key) {
       return sum + (cart[key] || 0);
@@ -356,6 +368,8 @@
     var key = lineKey(id, extra);
     var cart = loadCart();
     var next = (cart[key] || 0) + delta;
+    var monthMax = monthSpotsFor(p, extra);
+    if (monthMax !== null && next > monthMax) return blocked(id, extra, 'stock_limit');
     if (next < 1) delete cart[key];
     else {
       var max = availableStock(p, extra);
@@ -1076,11 +1090,14 @@
       var li = document.createElement('li');
       li.className = 'store-cart__line';
       var p = byId[item.id];
-      var max = availableStock(p, item.variant);
+      var monthMax = monthSpotsFor(p, item.variant);
+      var max = monthMax !== null ? monthMax : availableStock(p, item.variant);
       var each = variantPlaces(p, item.variant);
       var atMax =
         Number.isFinite(max) &&
-        productPlacesInCart(cart, item.id, hasPerVariantStock(p) ? item.variant : null) + each > max;
+        (monthMax !== null
+          ? (cart[item.key] || 0) * each + each > max
+          : productPlacesInCart(cart, item.id, hasPerVariantStock(p) ? item.variant : null) + each > max);
       var stockHintText = atMax
         ? item.kind === 'workshop'
           ? max === 1

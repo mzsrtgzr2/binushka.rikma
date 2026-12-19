@@ -63,9 +63,9 @@
               <span class="workshop-month__title">לאיזה מפגש?</span>
               <div class="workshop-month__options" role="radiogroup" aria-label="בחירת מפגש">
                 {% for month in page.month_choice.months %}
-                <button type="button" class="workshop-month__option" role="radio" aria-checked="false" data-workshop-month="{{ month.id }}">
+                <button type="button" class="workshop-month__option{% if month.spots == 0 %} is-full{% endif %}" role="radio" aria-checked="false" data-workshop-month="{{ month.id }}"{% if month.spots == 0 %} disabled aria-disabled="true"{% endif %}>
                   <span class="workshop-month__name">{{ month.name }}</span>
-                  <span class="workshop-month__date">{{ month.date }}</span>
+                  <span class="workshop-month__date">{% if month.spots == 0 %}אין מקומות{% else %}{{ month.date }}{% endif %}</span>
                 </button>
                 {% endfor %}
               </div>

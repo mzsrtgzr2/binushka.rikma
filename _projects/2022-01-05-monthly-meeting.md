@@ -10,7 +10,6 @@ form_url: "https://pages.greeninvoice.co.il/payments/links/59988810-26f7-4902-9e
 registration_full: false
 hide: false
 cart_price: 110
-spots: 1
 order: 2
 last_places: false
 hide_last_places: true
@@ -43,12 +42,15 @@ month_choice:
     - id: "2027-01"
       name: ינואר
       date: שלישי 5.1
+      spots: 1
     - id: "2027-02"
       name: פברואר
       date: שלישי 2.2
+      spots: 7
     - id: "2027-03"
       name: מרץ
       date: שלישי 2.3
+      spots: 7
 ---
 
 ## פרטי מפגשי רקמה למנוסות

@@ -334,6 +334,16 @@
       background: var(--brand-color);
       color: var(--dark);
     }
+
+    &.is-full,
+    &:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+
+      &:hover {
+        border-color: var(--border-color);
+      }
+    }
   }
 
   .workshop-month__name {

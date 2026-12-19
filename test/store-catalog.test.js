@@ -486,6 +486,46 @@ price_per: workshop
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('a monthly meeting purchase decrements only the chosen month', () => {
+  const raw = `---
+title: מפגש חודשי
+subtitle: אחת לחודש
+cart_price: 110
+variants:
+  five:
+    name: 5 מפגשים
+    price: 500
+    places: 1
+  single:
+    name: מפגש אחד
+    price: 110
+    places: 1
+month_choice:
+  variant: single
+  months:
+    - id: "2030-01"
+      name: ינואר
+      date: שלישי 5.1
+      spots: 1
+    - id: "2030-02"
+      name: פברואר
+      date: שלישי 2.2
+      spots: 5
+---
+
+**מחיר:** 110 ש"ח למשתתפת
+`;
+  const page = store.parseWorkshopPage('monthly-fixture', raw);
+  assert.equal(page.spots, 6);
+  const updated = store.decrementWorkshopPage(raw, 'monthly-fixture', 1, 'single--2030-01');
+  assert.ok(updated);
+  const after = store.parseWorkshopPage('monthly-fixture', updated);
+  assert.equal(after.month_choice.months[0].spots, 0);
+  assert.equal(after.month_choice.months[1].spots, 5);
+  assert.equal(after.spots, 5);
+  assert.equal(store.decrementWorkshopPage(raw, 'monthly-fixture', 1, 'five'), null);
+});
+
 test('workshop packs become catalog variants with places', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'binushka-packs-'));
   writePage(

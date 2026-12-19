@@ -320,6 +320,45 @@ test('a single monthly meeting carries the chosen month on the order line', () =
   assert.doesNotMatch(fivePack.lines[0].description, /ינואר|פברואר/);
 });
 
+test('each meeting month has its own places limit', () => {
+  const twoJan = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 2, variant: 'single--2030-01' }],
+    'none'
+  );
+  assert.match(twoJan.error, /מקומות/);
+
+  const fiveFeb = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 5, variant: 'single--2030-02' }],
+    'none'
+  );
+  assert.equal(fiveFeb.error, undefined);
+  assert.equal(fiveFeb.total, 550);
+
+  const sixFeb = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 6, variant: 'single--2030-02' }],
+    'none'
+  );
+  assert.match(sixFeb.error, /מקומות/);
+
+  const janAndFeb = buildOrder(
+    [
+      { id: 'workshop-fixture-months', quantity: 1, variant: 'single--2030-01' },
+      { id: 'workshop-fixture-months', quantity: 5, variant: 'single--2030-02' },
+    ],
+    'none'
+  );
+  assert.equal(janAndFeb.error, undefined);
+
+  /* The 5-session card is arranged with Bina and is not capped by month spots. */
+  const cards = buildOrder(
+    [{ id: 'workshop-fixture-months', quantity: 3, variant: 'five' }],
+    'none'
+  );
+  assert.equal(cards.error, undefined);
+  assert.equal(cards.total, 1500);
+  assert.equal(cards.lines[0].variant, undefined);
+});
+
 test('workshop packs count places, not cart units, against spots', () => {
   const nine = buildOrder(
     [

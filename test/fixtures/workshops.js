@@ -64,9 +64,11 @@ month_choice:
     - id: "2030-01"
       name: ינואר
       date: שלישי 5.1
+      spots: 1
     - id: "2030-02"
       name: פברואר
-      date: שלישי 2.2`,
+      date: שלישי 2.2
+      spots: 5`,
 };
 
 let installed = null;

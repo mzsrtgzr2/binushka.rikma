@@ -1154,7 +1154,7 @@
       }
       if (!addToCart(id, 1, extra)) {
         flashStockLimit(triggerEl);
-        return;
+        return false;
       }
       if (triggerEl && triggerEl.classList) {
         triggerEl.classList.add('is-added');
@@ -1163,6 +1163,7 @@
         }, 900);
       }
       flyToCart(id, triggerEl, openPanel);
+      return true;
     },
     items: function () {
       return cartItems(loadCart());
@@ -1214,7 +1215,17 @@
           return;
         }
       }
-      StoreCart.add(btn.getAttribute('data-cart-add'), btn);
+      var added = StoreCart.add(btn.getAttribute('data-cart-add'), btn);
+      if (added && btn.hasAttribute('data-cart-requires-month')) {
+        var monthPack = btn.closest('[data-workshop-month-pack]');
+        if (monthPack) {
+          monthPack.querySelectorAll('[data-workshop-month]').forEach(function (chip) {
+            chip.setAttribute('aria-checked', 'false');
+            chip.classList.remove('is-selected');
+          });
+        }
+        btn.setAttribute('data-cart-variant', '');
+      }
     }
   });
 

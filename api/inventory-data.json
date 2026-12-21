@@ -570,9 +570,9 @@
     "workshop-rehovot-09-10": {
       "name": "בוקר קרושה ומאפה — 8.1 שישי בבוקר",
       "price": 330,
-      "stock": 4,
+      "stock": 2,
       "outOfStock": false,
-      "limitedStock": false
+      "limitedStock": true
     },
     "workshop-mothers-30-12": {
       "name": "בוקר פינוק לאמהות — ב30.12 עם הפסיכולוגית מיכל כץ-בלך",

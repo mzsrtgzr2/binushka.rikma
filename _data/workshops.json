@@ -11,7 +11,7 @@
     "price": 330,
     "kind": "workshop",
     "shipping": false,
-    "stock": 10
+    "stock": 9
   },
   "workshop-monthly-meeting": {
     "name": "מפגש רקמה ברחובות — שלישי בבוקר אחת לחודש",

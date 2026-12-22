@@ -105,7 +105,6 @@ pricing:
   description: ""
   plans:
     - name: "חדר לשלושה"
-      price: "₪3,000"
       period: "אדם"
       description: ""
       features:
@@ -114,7 +113,6 @@ pricing:
         - "כל הסדנאות"
         - "חומרים"
     - name: "חדר לזוג"
-      price: "₪3,200"
       period: "אדם"
       description: ""
       badge: "מומלץ"
@@ -126,7 +124,6 @@ pricing:
         - "חומרים"
         - "הנחה של ₪300"
     - name: "חדר ליחיד"
-      price: "₪3,950"
       period: "אדם"
       description: ""
       features:

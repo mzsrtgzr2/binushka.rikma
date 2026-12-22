@@ -123,13 +123,13 @@ variants:
   botanical-embroidery-khounnoraj:
     name: Embroidery – רקמה בוטנית מודרנית מאת Arounna Khounnoraj
     price: 195
-    stock: 0
+    stock: 1
     image: /images/store/embroidery-books/embroidery-botanical-khounnoraj-cover.jpg
     gallery:
       - /images/store/embroidery-books/embroidery-botanical-stitch-directory.jpg
       - /images/store/embroidery-books/embroidery-botanical-page.jpg
       - /images/store/embroidery-books/embroidery-botanical-purse-page.jpg
-    description: "ספר יפהפה של Arounna Khounnoraj שמציג רקמה בוטנית בסגנון מודרני, נקי ומלא השראה.\nבספר תמצאי מדריך תכים מלא, פרויקטים צעד־אחר־צעד והמון רעיונות לצמחים, עלים ופרחים — מהרקמות הקטנות ועד קומפוזיציות גדולות.\nמתאים גם למי שרק מתחילה לרקום.\n\nשפה: אנגלית"
+    description: "ספר יפהפה של Arounna Khounnoraj שמציג רקמה בוטנית בסגנון מודרני, נקי ומלא השראה.\nבספר תמצאי מדריך תכים מלא, פרויקטים צעד־אחר־צעד והמון רעיונות לצמחים, עלים ופרחים — מהרקמות הקטנות ועד קומפוזיציות גדולות.\nמתאים גם למי שרק מתחילה לרקום.\n\nשפה: אנגלית\nאחרון במלאי!"
 ---
 
 כל ספרי הרקמה מכילים בתוכם פירוט מלא ותמונות תקריב של כל הרקמות.

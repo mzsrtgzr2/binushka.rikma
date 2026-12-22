@@ -294,8 +294,8 @@
       "price": 30
     },
     "scrunchie-mishbatzot-bezh-rikma-regular": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י משבצות בז׳ עם רקמת פרחים",
       "price": 30

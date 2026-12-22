@@ -267,10 +267,6 @@ gallery:
 {% include section-features.html %}
 {% endif %}
 
-<!-- Pricing Section -->
-{% if page.pricing.plans %}
-{% include section-pricing.html %}
-{% endif %}
 
 <!-- Terms Section -->
 {% if page.terms %}
@@ -310,6 +306,9 @@ gallery:
     <p class="section__description" style="margin-top: 1rem; font-size: 1.1rem;">
       תודה על העניין! הריטריט מלא כרגע. נשמח לראותכם בריטריט הבא.
     </p>
+    <div class="section__navigation" style="margin-top: 1.5rem;">
+      {% include newsletter-notify-button.html intent="retreat" source="retreat_next" label="אשמח לקבל עדכון כשנפתח הריטריט הבא" class="section-button" analytics="retreat_notify" %}
+    </div>
   </div>
 </section>
 {% else %}

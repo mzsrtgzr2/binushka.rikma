@@ -1,8 +1,9 @@
 {%- comment -%}
   Opens the newsletter signup panel. Used when a product is out of stock or a
   workshop is full / not open yet, so the visitor can hear when it comes back.
-  include.intent  — restock | workshop | opening (copy in settings.newsletter.modal)
+  include.intent  — restock | workshop | opening | retreat (copy in settings.newsletter.modal)
   include.source  — Mixpanel / subscriber source
+  include.label   — override button text
   include.class   — extra button classes
   include.analytics — data-analytics label
   include.hide    — "1" hides the button until live stock sells out
@@ -16,6 +17,7 @@
 {% assign pack = newsletter.modal.restock %}
 {% if intent == 'workshop' %}{% assign pack = newsletter.modal.workshop %}{% endif %}
 {% if intent == 'opening' %}{% assign pack = newsletter.modal.opening %}{% endif %}
+{% if intent == 'retreat' %}{% assign pack = newsletter.modal.retreat %}{% endif %}
 <button type="button"
         class="button button--primary newsletter-notify{% if include.class %} {{ include.class }}{% endif %}"
         data-newsletter-open
@@ -26,6 +28,6 @@
         {% if include.waitlist_title %}data-newsletter-waitlist-title="{{ include.waitlist_title | escape }}"{% endif %}
         data-analytics="{{ include.analytics | default: 'newsletter_notify' }}"
         {% if include.hide == '1' %}hidden{% endif %}>
-  {{ pack.button | default: newsletter.button }}
+  {{ include.label | default: pack.button | default: newsletter.button }}
 </button>
 {% endif %}

@@ -4,9 +4,9 @@ subtitle: פסים אלכסוניים בסגול וכחול
 image: /images/scrunchies/gallery/scrunchie-psim-sagol-kachol-2.jpg
 price: ₪30
 cart_price: 30
-stock: 0
+stock: 1
 limited_stock: true
-out_of_stock: true
+out_of_stock: false
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular

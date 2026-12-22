@@ -287,8 +287,8 @@
       "price": 45
     },
     "scrunchie-lavavot-yerukim": {
-      "stock": 0,
-      "outOfStock": true,
+      "stock": 1,
+      "outOfStock": false,
       "limitedStock": true,
       "name": "סקראנצ'י לבבות ירוקים",
       "price": 30
@@ -392,8 +392,8 @@
       "price": 30
     },
     "scrunchie-prirot-mishbatzot-tchelet-fancy": {
-      "stock": 0,
-      "outOfStock": true,
+      "stock": 1,
+      "outOfStock": false,
       "limitedStock": true,
       "name": "סקראנצ'י פירות על משבצות תכלת עם כתר",
       "price": 85
@@ -406,8 +406,8 @@
       "price": 45
     },
     "scrunchie-prirot-mishbatzot-tchelet-regular": {
-      "stock": 0,
-      "outOfStock": true,
+      "stock": 1,
+      "outOfStock": false,
       "limitedStock": true,
       "name": "סקראנצ'י פירות על משבצות תכלת",
       "price": 30
@@ -427,8 +427,8 @@
       "price": 30
     },
     "scrunchie-psim-sagol-kachol": {
-      "stock": 0,
-      "outOfStock": true,
+      "stock": 1,
+      "outOfStock": false,
       "limitedStock": true,
       "name": "סקראנצ'י פסים סגול כחול",
       "price": 30

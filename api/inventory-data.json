@@ -342,6 +342,13 @@
       "name": "סקראנצ'י נמרים אצילית",
       "price": 85
     },
+    "scrunchie-nimrim-psim-kachol-regular": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י נמרים ופסים כחולים",
+      "price": 30
+    },
     "scrunchie-poodle-tzarfati-fancy": {
       "stock": 0,
       "outOfStock": true,
@@ -355,6 +362,13 @@
       "limitedStock": true,
       "name": "סקראנצ'י פודל צרפתי",
       "price": 45
+    },
+    "scrunchie-prachim-adumim-bezh-regular": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פרחים על בז׳",
+      "price": 30
     },
     "scrunchie-prachim-adumim": {
       "stock": 0,

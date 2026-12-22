@@ -674,6 +674,11 @@
     "price": 85,
     "category": "scrunchies-gallery"
   },
+  "scrunchie-nimrim-psim-kachol-regular": {
+    "name": "סקראנצ'י נמרים ופסים כחולים",
+    "price": 30,
+    "category": "scrunchies-gallery"
+  },
   "scrunchie-poodle-tzarfati-fancy": {
     "name": "סקראנצ'י פודל צרפתי עם כתר",
     "price": 85,
@@ -687,6 +692,11 @@
   "scrunchie-prachim-adumim": {
     "name": "סקראנצ'י פרחים אדום",
     "price": 45,
+    "category": "scrunchies-gallery"
+  },
+  "scrunchie-prachim-adumim-bezh-regular": {
+    "name": "סקראנצ'י פרחים על בז׳",
+    "price": 30,
     "category": "scrunchies-gallery"
   },
   "scrunchie-prachim-al-shechor-regular": {

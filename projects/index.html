@@ -119,15 +119,18 @@ layout: default
           Public list is chronological (next workshop first), with open
           workshops before sold-out. Manual backoffice `order` is ignored.
           The ongoing advanced circle and the private workshop stay at the
-          end — circle first, then private.
+          end: circle first, then the private lesson, then the private workshop.
         {% endcomment %}
         {% assign projects_dated = '' | split: '' %}
         {% assign pinned_monthly = '' | split: '' %}
+        {% assign pinned_lesson = '' | split: '' %}
         {% assign pinned_private = '' | split: '' %}
         {% assign projects_sorted = site.projects | sort: 'date' %}
         {% for project in projects_sorted %}
           {% if project.slug == 'monthly-meeting' %}
             {% assign pinned_monthly = pinned_monthly | push: project %}
+          {% elsif project.slug == 'private-lesson' %}
+            {% assign pinned_lesson = pinned_lesson | push: project %}
           {% elsif project.slug == 'private-workshop' %}
             {% assign pinned_private = pinned_private | push: project %}
           {% else %}
@@ -149,7 +152,7 @@ layout: default
           {% endif %}
         {% endfor %}
         {% assign projects_dated = projects_open | concat: projects_full %}
-        {% assign projects_ordered = projects_dated | concat: pinned_monthly | concat: pinned_private %}
+        {% assign projects_ordered = projects_dated | concat: pinned_monthly | concat: pinned_lesson | concat: pinned_private %}
 
         {% for project in projects_ordered %}
           {% unless project.hide %}

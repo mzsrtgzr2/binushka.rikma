@@ -633,6 +633,49 @@
   text-decoration: underline;
 }
 
+.admin-waitlist__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-waitlist__item--contacted {
+  opacity: 0.72;
+}
+
+.admin-waitlist__next {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-color, #e8c97a);
+  color: #1d2939;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-waitlist__status--done {
+  color: #1a7f37;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-waitlist__toggle {
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color, #1d2939);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-waitlist__toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
 .admin-waitlist__list {
   list-style: none;
   margin: 0;

@@ -90,6 +90,32 @@ test('waitlist metadata is trimmed and labelled', () => {
   assert.equal(store.normalizeWaitlist({}), null);
 });
 
+test('a waitlist entry can be marked as contacted and cleared', () => {
+  const record = {
+    email: 'someone@example.com',
+    waitlists: [
+      { kind: 'workshop', slug: 'friday-1', title: 'סדנה', joinedAt: '2026-01-01T10:00:00.000Z' },
+      { kind: 'restock', slug: 'scrunchie-a', title: 'סקראנץ\'', joinedAt: '2026-01-02T10:00:00.000Z' }
+    ]
+  };
+
+  const marked = store.markWaitlistContacted(record, { kind: 'workshop', slug: 'friday-1' }, true);
+  assert.ok(marked.waitlists[0].contactedAt, 'the matching list gets a contacted timestamp');
+  assert.equal(marked.waitlists[0].joinedAt, '2026-01-01T10:00:00.000Z');
+  assert.equal(marked.waitlists[1].contactedAt, undefined, 'other lists are untouched');
+  assert.equal(
+    store.normalizeWaitlist(marked.waitlists[0]).contactedAt,
+    marked.waitlists[0].contactedAt,
+    're-saving the record keeps the contacted flag'
+  );
+
+  const cleared = store.markWaitlistContacted(marked, { kind: 'workshop', slug: 'friday-1' }, false);
+  assert.equal(cleared.waitlists[0].contactedAt, undefined);
+
+  const unknown = store.markWaitlistContacted(record, { kind: 'workshop', slug: 'other' }, true);
+  assert.equal(unknown, record, 'an unrelated list leaves the record alone');
+});
+
 test('a waitlist name needs a first name and a family name', () => {
   assert.equal(store.isWaitlistName('דנה לוי'), true);
   assert.equal(store.isWaitlistName('Dana Levi'), true);

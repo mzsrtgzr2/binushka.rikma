@@ -605,21 +605,45 @@
     return Number.isNaN(time) ? 0 : time;
   }
 
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   function waitlistRow(entry) {
     var item = entry.item;
+    var contacted = Boolean(entry.contactedAt);
+    var toggleAttrs =
+      ' data-waitlist-toggle' +
+      ' data-waitlist-email="' + escapeAttr(item.email) + '"' +
+      ' data-waitlist-kind="' + escapeAttr(entry.kind || 'general') + '"' +
+      ' data-waitlist-slug="' + escapeAttr(entry.slug || '') + '"' +
+      ' data-waitlist-title="' + escapeAttr(entry.title || entry.name || '') + '"' +
+      ' data-waitlist-item="' + entry.itemIndex + '"' +
+      ' data-waitlist-list="' + entry.listIndex + '"';
     return (
-      '<li class="admin-waitlist__item">' +
+      '<li class="admin-waitlist__item' + (contacted ? ' admin-waitlist__item--contacted' : '') + '">' +
       '<span class="admin-waitlist__num">' + entry.position + '</span>' +
       '<span class="admin-waitlist__person">' +
+      (entry.next && !contacted
+        ? '<span class="admin-waitlist__next">הבאה בתור</span>'
+        : '') +
       '<span class="admin-waitlist__name">' + escapeHtml(item.name || 'ללא שם') + '</span>' +
       (item.phone
         ? '<a class="admin-waitlist__phone" dir="ltr" href="tel:' + escapeHtml(item.phone) + '">' + escapeHtml(item.phone) + '</a>'
         : '') +
       '<span class="admin-subscribers__email" dir="ltr">' + escapeHtml(item.email) + '</span>' +
       '</span>' +
+      '<span class="admin-waitlist__aside">' +
       (entry.date
         ? '<span class="admin-subscribers__date">נרשמה ב־' + escapeHtml(formatDate(entry.date)) + '</span>'
         : '') +
+      (contacted
+        ? '<span class="admin-waitlist__status admin-waitlist__status--done">✓ פניתי' +
+          (entry.contactedAt ? ' · ' + escapeHtml(formatDate(entry.contactedAt)) : '') +
+          '</span>' +
+          '<button type="button" class="admin-waitlist__toggle"' + toggleAttrs + ' data-waitlist-contact="0">ביטול סימון</button>'
+        : '<button type="button" class="admin-waitlist__toggle"' + toggleAttrs + ' data-waitlist-contact="1">סמני כפניתי</button>') +
+      '</span>' +
       '</li>'
     );
   }
@@ -676,8 +700,8 @@
     var groups = [];
     var byKey = {};
 
-    subscribers.forEach(function (item) {
-      itemWaitlists(item).forEach(function (waitlist) {
+    subscribers.forEach(function (item, itemIndex) {
+      itemWaitlists(item).forEach(function (waitlist, listIndex) {
         if (!waitlist) return;
         var key = (waitlist.kind || 'general') + '::' + (waitlist.slug || waitlist.title || '');
         if (!byKey[key]) {
@@ -686,14 +710,18 @@
             kind: waitlist.kind || 'general',
             name: waitlistName(waitlist),
             slug: waitlist.slug || '',
+            title: waitlist.title || '',
             entries: []
           };
           groups.push(byKey[key]);
         }
         byKey[key].entries.push({
           item: item,
+          itemIndex: itemIndex,
+          listIndex: listIndex,
           joinedAt: waitlistJoinedAt(waitlist, item),
-          date: (waitlist && waitlist.joinedAt) || item.subscribedAt || null
+          date: (waitlist && waitlist.joinedAt) || item.subscribedAt || null,
+          contactedAt: waitlist.contactedAt || null
         });
       });
     });
@@ -706,8 +734,12 @@
 
     groups.forEach(function (group) {
       group.entries.sort(function (a, b) { return a.joinedAt - b.joinedAt; });
+      var nextFound = false;
       group.entries.forEach(function (entry, index) {
         entry.position = index + 1;
+        /* First person still waiting is who Bina should call next. */
+        entry.next = !entry.contactedAt && !nextFound;
+        if (entry.next) nextFound = true;
       });
     });
 
@@ -725,12 +757,17 @@
       ' — כל רשימה לפי סדר ההרשמה.';
 
     waitlistsGroupsEl.innerHTML = groups.map(function (group) {
+      var waiting = group.entries.filter(function (entry) { return !entry.contactedAt; }).length;
+      var handled = group.entries.length - waiting;
       var head =
         '<div class="admin-waitlist__head">' +
         '<span class="admin-waitlist__title">' + escapeHtml(group.name || 'ללא שם') + '</span>' +
         '<span class="admin-waitlist__count">' + group.entries.length + '</span>' +
         '</div>' +
         '<p class="admin-waitlist__meta">' + escapeHtml(waitlistKindLabel(group.kind)) +
+        (group.entries.length
+          ? ' · ממתינות: ' + waiting + (handled ? ' · טופלו: ' + handled : '')
+          : '') +
         '</p>' +
         waitlistWhen(group, group.entries[0].joinedAt ? new Date(group.entries[0].joinedAt).toISOString() : '');
 
@@ -1368,6 +1405,43 @@
   }
 
   if (subscribersCopyBtn) subscribersCopyBtn.addEventListener('click', copySubscribers);
+  if (waitlistsGroupsEl) {
+    waitlistsGroupsEl.addEventListener('click', function (event) {
+      var button = event.target && event.target.closest ? event.target.closest('[data-waitlist-toggle]') : null;
+      if (!button || button.disabled) return;
+
+      var contacted = button.getAttribute('data-waitlist-contact') === '1';
+      var itemIndex = Number(button.getAttribute('data-waitlist-item'));
+      var labelBefore = button.textContent;
+      button.disabled = true;
+      button.textContent = 'שומרת...';
+
+      api('POST', {
+        action: 'waitlist-status',
+        email: button.getAttribute('data-waitlist-email'),
+        waitlist: {
+          kind: button.getAttribute('data-waitlist-kind') || 'general',
+          slug: button.getAttribute('data-waitlist-slug') || '',
+          title: button.getAttribute('data-waitlist-title') || ''
+        },
+        contacted: contacted
+      })
+        .then(function (data) {
+          var item = subscribers[itemIndex];
+          if (item && Array.isArray(data.waitlists)) {
+            item.waitlists = data.waitlists;
+            item.waitlist = null;
+          }
+          renderSubscribers();
+        })
+        .catch(function (error) {
+          button.disabled = false;
+          button.textContent = labelBefore;
+          show(waitlistsSummaryEl, (error && error.message) || 'לא הצלחנו לעדכן את הסטטוס.', 'error');
+        });
+    });
+  }
+
 
   sendBtn.addEventListener('click', function () {
     if (!current) return;

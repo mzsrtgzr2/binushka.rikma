@@ -529,15 +529,42 @@
   }
 
   /* Older records were saved before the workshop slug travelled with the
-     signup, so they carry only a title. Use it only when exactly one workshop
-     has that title — with two mothers mornings the date stays unknown. */
-  function workshopInfoByTitle(title) {
+     signup, so they carry only a title. Several mornings share a title
+     ("סדנת רקמה של שישי בבוקר"), so when the title alone is ambiguous pick the
+     one nearest to when she signed up: the first morning after the signup, or
+     the most recent one before it if the signup came late. */
+  function workshopInfoByTitle(title, joinedAt) {
     if (!title) return null;
     var map = workshopDates();
     var hits = Object.keys(map).filter(function (slug) {
       return map[slug] && map[slug].title === title;
     });
-    return hits.length === 1 ? map[hits[0]] : null;
+    if (!hits.length) return null;
+    if (hits.length === 1) return map[hits[0]];
+    var joined = Date.parse(joinedAt || '');
+    if (Number.isNaN(joined)) return null;
+    var future = hits
+      .map(function (slug) { return map[slug]; })
+      .filter(function (info) {
+        var time = Date.parse(info.date);
+        return !Number.isNaN(time) && time >= joined - 12 * 60 * 60 * 1000;
+      })
+      .sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); });
+    if (future.length) return future[0];
+    var past = hits
+      .map(function (slug) { return map[slug]; })
+      .filter(function (info) { return !Number.isNaN(Date.parse(info.date)); })
+      .sort(function (a, b) { return Date.parse(b.date) - Date.parse(a.date); });
+    return past[0] || null;
+  }
+
+  /* The clock time is written on the workshop itself ("09:00:00 +0300"). Read
+     it from the ISO string instead of converting zones: every project file
+     stores +0300 year-round, so a timezone conversion would show 08:00. */
+  function formatWorkshopTime(info) {
+    if (!info || !info.date) return '';
+    var match = String(info.date).match(/T(\d{2}:\d{2})/);
+    return match ? match[1] : '';
   }
 
   function formatWorkshopWhen(info) {
@@ -599,11 +626,12 @@
 
   /* The date line under a waitlist heading: which morning, at what time.
      Without it every "בוקר פינוק לאמהות" row looks the same. */
-  function waitlistWhen(group) {
+  function waitlistWhen(group, joinedAt) {
     if (group.kind !== 'workshop') return '';
-    var info = workshopInfo(group.slug) || workshopInfoByTitle(group.name);
+    var info = workshopInfo(group.slug) || workshopInfoByTitle(group.name, joinedAt);
     var when = formatWorkshopWhen(info);
     if (!when) return '';
+    var time = formatWorkshopTime(info);
     /* The subtitles start with the same date ("ב29.1 עם…"), so drop that
        prefix instead of printing the date twice. */
     var subtitle = info && info.subtitle ? String(info.subtitle).trim() : '';
@@ -611,10 +639,12 @@
     var rest = subtitle.replace(/^ב/, '');
     if (rest.indexOf(when) === 0) rest = rest.slice(when.length);
     subtitle = rest.replace(/^[\s,\-–]+/, '').trim();
+    var parts = [when];
+    if (time) parts.push(time);
+    if (subtitle) parts.push(subtitle);
+    else if (info && info.location) parts.push(String(info.location).trim());
     return (
-      '<p class="admin-waitlist__when">' + escapeHtml(when) +
-      (subtitle ? ' · ' + escapeHtml(subtitle) : '') +
-      '</p>'
+      '<p class="admin-waitlist__when">' + escapeHtml(parts.join(' · ')) + '</p>'
     );
   }
 
@@ -683,7 +713,7 @@
         '</div>' +
         '<p class="admin-waitlist__meta">' + escapeHtml(waitlistKindLabel(group.kind)) +
         '</p>' +
-        waitlistWhen(group);
+        waitlistWhen(group, group.entries[0].joinedAt ? new Date(group.entries[0].joinedAt).toISOString() : '');
 
       var rows = group.entries.map(waitlistRow).join('');
       return '<div class="admin-waitlist">' + head + '<ul class="admin-waitlist__list">' + rows + '</ul></div>';

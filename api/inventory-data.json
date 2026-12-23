@@ -612,9 +612,9 @@
     "workshop-mothers-29-01-27": {
       "name": "בוקר פינוק לאמהות — ב29.1 עם הפסיכולוגית מיכל כץ-בלך",
       "price": 330,
-      "stock": 4,
+      "stock": 3,
       "outOfStock": false,
-      "limitedStock": false
+      "limitedStock": true
     },
     "workshop-mothers-feb-26": {
       "name": "רקמה לאימהות בחופשת לידה — ימי שני החל מה1 בפברואר",

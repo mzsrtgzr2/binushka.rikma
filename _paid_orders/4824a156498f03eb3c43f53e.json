@@ -1,0 +1,12 @@
+{
+  "orderId": "4824a156498f03eb3c43f53e",
+  "documentId": "d353f6e2-1ef6-423e-80ef-1752f73e03e9",
+  "amount": 420,
+  "purchases": [
+    {
+      "slug": "workshop-baskets-12-3",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-23T17:19:03.660Z"
+}

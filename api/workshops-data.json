@@ -4,7 +4,7 @@
     "price": 420,
     "kind": "workshop",
     "shipping": false,
-    "stock": 8,
+    "stock": 7,
     "variants": {
       "one": {
         "name": "משתתפת אחת",

@@ -623,6 +623,16 @@
   font-weight: 600;
 }
 
+.admin-waitlist__when--meta {
+  margin-top: -6px;
+  font-weight: 400;
+}
+
+.admin-waitlist__when a {
+  color: var(--primary-color, #9a6b1f);
+  text-decoration: underline;
+}
+
 .admin-waitlist__list {
   list-style: none;
   margin: 0;

@@ -639,12 +639,31 @@
     var rest = subtitle.replace(/^ב/, '');
     if (rest.indexOf(when) === 0) rest = rest.slice(when.length);
     subtitle = rest.replace(/^[\s,\-–]+/, '').trim();
-    var parts = [when];
-    if (time) parts.push(time);
-    if (subtitle) parts.push(subtitle);
-    else if (info && info.location) parts.push(String(info.location).trim());
+    var firstLine = [when];
+    if (time) firstLine.push(time);
+    if (subtitle) firstLine.push(subtitle);
+    /* Everything Bina would otherwise open the workshop page to check:
+       which morning, where, how much, and whether a place is left. */
+    var secondLine = [];
+    if (info && info.location) secondLine.push(escapeHtml(String(info.location).trim()));
+    if (info && info.price) secondLine.push('₪' + escapeHtml(String(info.price)));
+    if (info && info.full) {
+      secondLine.push('הרשמה מלאה');
+    } else if (info && typeof info.spots === 'number' && info.spots > 0) {
+      secondLine.push('נותרו ' + info.spots + (info.spots === 1 ? ' מקום' : ' מקומות'));
+    } else if (info && typeof info.spots === 'number' && info.spots === 0) {
+      secondLine.push('אין מקומות פנויים');
+    }
+    if (info && info.url) {
+      secondLine.push(
+        '<a href="' + escapeHtml(String(info.url)) + '" target="_blank" rel="noopener">עמוד הסדנה</a>'
+      );
+    }
     return (
-      '<p class="admin-waitlist__when">' + escapeHtml(parts.join(' · ')) + '</p>'
+      '<p class="admin-waitlist__when">' + escapeHtml(firstLine.join(' · ')) + '</p>' +
+      (secondLine.length
+        ? '<p class="admin-waitlist__when admin-waitlist__when--meta">' + secondLine.join(' · ') + '</p>'
+        : '')
     );
   }
 

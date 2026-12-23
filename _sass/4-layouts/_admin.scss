@@ -633,6 +633,29 @@
   text-decoration: underline;
 }
 
+.admin-waitlists__tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.admin-waitlists__tab {
+  padding: 5px 14px;
+  border: 1px solid var(--text-alt-color, #d0d5dd);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-color, #1d2939);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-waitlists__tab.is-active {
+  background: var(--primary-color, #e8c97a);
+  border-color: var(--primary-color, #e8c97a);
+  font-weight: 700;
+}
+
 .admin-waitlist__aside {
   display: flex;
   flex-wrap: wrap;

@@ -20,6 +20,7 @@
   var waitlistsSection = document.getElementById('admin-waitlists');
   var waitlistsSummaryEl = document.getElementById('admin-waitlists-summary');
   var waitlistsGroupsEl = document.getElementById('admin-waitlists-groups');
+  var waitlistsTabsEl = document.getElementById('admin-waitlists-tabs');
   var newBtn = document.getElementById('admin-new');
   var logoutBtn = document.getElementById('admin-logout');
   var editor = document.getElementById('admin-editor');
@@ -67,6 +68,7 @@
   var recipientsLoading = false;
   var subscribers = [];
   var subscriberFilter = '';
+  var waitlistTab = 'active';
 
   /* Committed path -> the data URL the browser already has. An image is only
      served from /images/... after the next site build, so until then the
@@ -748,15 +750,53 @@
       return a.entries[0].joinedAt - b.entries[0].joinedAt || String(a.name).localeCompare(String(b.name), 'he');
     });
 
+    /* A workshop whose morning already passed moves to its own tab, so the
+       active queues stay short and Bina does not scroll past old Fridays. */
+    var now = Date.now();
+    groups.forEach(function (group) {
+      var info = group.kind === 'workshop'
+        ? workshopInfo(group.slug) ||
+          workshopInfoByTitle(
+            group.name,
+            group.entries[0].joinedAt ? new Date(group.entries[0].joinedAt).toISOString() : ''
+          )
+        : null;
+      var groupTime = info ? Date.parse(info.date) : NaN;
+      group.past = !Number.isNaN(groupTime) && groupTime < now;
+    });
+
+    var activeGroups = groups.filter(function (group) { return !group.past; });
+    var pastGroups = groups.filter(function (group) { return group.past; });
+    if (waitlistTab === 'past' && !pastGroups.length) waitlistTab = 'active';
+    if (waitlistTab === 'active' && !activeGroups.length && pastGroups.length) waitlistTab = 'past';
+    var shownGroups = waitlistTab === 'past' ? pastGroups.slice().reverse() : activeGroups;
+
+    var activeTotal = activeGroups.reduce(function (sum, group) { return sum + group.entries.length; }, 0);
     var total = groups.reduce(function (sum, group) { return sum + group.entries.length; }, 0);
 
     waitlistsSection.hidden = false;
     waitlistsSummaryEl.textContent =
-      groups.length + (groups.length === 1 ? ' רשימת המתנה' : ' רשימות המתנה') +
-      ' · ' + total + (total === 1 ? ' נרשמת' : ' נרשמות') +
+      activeGroups.length + (activeGroups.length === 1 ? ' רשימת המתנה פעילה' : ' רשימות המתנה פעילות') +
+      ' · ' + activeTotal + (activeTotal === 1 ? ' נרשמת' : ' נרשמות') +
+      (pastGroups.length ? ' · ' + pastGroups.length + ' של אירועים שעברו' : '') +
       ' — כל רשימה לפי סדר ההרשמה.';
 
-    waitlistsGroupsEl.innerHTML = groups.map(function (group) {
+    if (waitlistsTabsEl) {
+      waitlistsTabsEl.hidden = !pastGroups.length;
+      waitlistsTabsEl.innerHTML = pastGroups.length
+        ? '<button type="button" class="admin-waitlists__tab' + (waitlistTab === 'active' ? ' is-active' : '') +
+          '" data-waitlist-tab="active">פעילות (' + activeGroups.length + ')</button>' +
+          '<button type="button" class="admin-waitlists__tab' + (waitlistTab === 'past' ? ' is-active' : '') +
+          '" data-waitlist-tab="past">אירועים שעברו (' + pastGroups.length + ')</button>'
+        : '';
+    }
+
+    if (!shownGroups.length) {
+      waitlistsGroupsEl.innerHTML = '<p class="admin-hint">אין רשימות מתנה בלשונית הזאת.</p>';
+      return;
+    }
+
+    waitlistsGroupsEl.innerHTML = shownGroups.map(function (group) {
       var waiting = group.entries.filter(function (entry) { return !entry.contactedAt; }).length;
       var handled = group.entries.length - waiting;
       var head =
@@ -1405,6 +1445,15 @@
   }
 
   if (subscribersCopyBtn) subscribersCopyBtn.addEventListener('click', copySubscribers);
+  if (waitlistsTabsEl) {
+    waitlistsTabsEl.addEventListener('click', function (event) {
+      var tab = event.target && event.target.closest ? event.target.closest('[data-waitlist-tab]') : null;
+      if (!tab) return;
+      waitlistTab = tab.getAttribute('data-waitlist-tab') === 'past' ? 'past' : 'active';
+      renderWaitlists();
+    });
+  }
+
   if (waitlistsGroupsEl) {
     waitlistsGroupsEl.addEventListener('click', function (event) {
       var button = event.target && event.target.closest ? event.target.closest('[data-waitlist-toggle]') : null;

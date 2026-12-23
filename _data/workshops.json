@@ -1,4 +1,23 @@
 {
+  "workshop-baskets-12-3": {
+    "name": "קליעת סלים עם טניה ליבשיץ — ב12.3 · שישי בבוקר · 9:00-13:00",
+    "price": 420,
+    "kind": "workshop",
+    "shipping": false,
+    "stock": 8,
+    "variants": {
+      "one": {
+        "name": "משתתפת אחת",
+        "price": 420,
+        "places": 1
+      },
+      "pair": {
+        "name": "שתי חברות שנרשמות יחד",
+        "price": 800,
+        "places": 2
+      }
+    }
+  },
   "workshop-hosting-02-04": {
     "name": "סדנה מעשית לאירוח, אפייה והכנות מראש — ב2.4 שישי בבוקר",
     "price": 500,

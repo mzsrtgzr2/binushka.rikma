@@ -651,6 +651,13 @@
       "outOfStock": false,
       "limitedStock": false
     },
+    "workshop-baskets-12-3": {
+      "name": "קליעת סלים עם טניה ליבשיץ — ב12.3 · שישי בבוקר · 9:00-13:00",
+      "price": 420,
+      "stock": 8,
+      "outOfStock": false,
+      "limitedStock": false
+    },
     "workshop-hosting-02-04": {
       "name": "סדנה מעשית לאירוח, אפייה והכנות מראש — ב2.4 שישי בבוקר",
       "price": 500,

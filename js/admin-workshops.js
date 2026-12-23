@@ -1042,7 +1042,8 @@
     advanced: 'למתקדמות',
     mothers: 'לאמהות בחל״ד',
     'all-levels': 'לכל הרמות',
-    hosting: 'אירוח'
+    hosting: 'אירוח',
+    baskets: 'קליעת סלים'
   };
 
   function categoryLabel(workshop) {

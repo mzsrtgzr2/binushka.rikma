@@ -287,8 +287,8 @@
       "price": 45
     },
     "scrunchie-lavavot-yerukim": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י לבבות ירוקים",
       "price": 30
@@ -364,8 +364,8 @@
       "price": 45
     },
     "scrunchie-prachim-adumim-bezh-regular": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פרחים על בז׳",
       "price": 30

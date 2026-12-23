@@ -2,7 +2,7 @@
 title: רקמה לאימהות בחופשת לידה
 date: 2026-03-01 10:00:00 +0300
 subtitle: ימי שני החל מה1 במרץ
-image: /images/workshops/2027-03/mothers-march-27.jpg
+image: /images/workshops/2027-03/mothers-march-27-b.jpg
 gallery:
   - /images/workshops/2026-12/mothers-course-01.jpg
   - /images/workshops/2026-12/mothers-course-02.jpg

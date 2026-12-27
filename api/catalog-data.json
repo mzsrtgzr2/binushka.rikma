@@ -95,7 +95,7 @@
         "price": 195,
         "image": "/images/store/embroidery-books/screenshot-2026-09-24-at-15-30-34-mufig8tg.jpg",
         "description": "כמה רוגע אפשר לייצר בחזרתיות הזו של יומיקו, רקעים, עצים, חיים.\nספר עם המון השראה וייחודיות.\nהרקמה בתמונה היא של שירן במפגשי אמהות רוקמות, בהשראת הספר והחיים.",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/embroidery-books/screenshot-2026-10-02-at-20-43-45-mur967sm.jpg",
           "/images/store/embroidery-books/screenshot-2026-09-24-at-15-30-24-mufig8th.jpg",
@@ -162,12 +162,12 @@
       "plantladyembroidery300",
       "paintwiththread",
       "type-3",
-      "type-4",
       "type-7",
       "type-9",
       "365",
       "botanical-embroidery-khounnoraj",
       "380",
+      "type-4",
       "type-8"
     ],
     "category": "books"
@@ -931,7 +931,7 @@
         "price": 160,
         "image": "/images/store/embroidery-tablecloth/vog-pink-front.jpg",
         "description": "ערכת רקמה פרחונית בצבע ורוד וירוק וגווניהם – מפה רקומה 80×80 ס״מ מבית VOG.\nהערכה כוללת חוטים, מפה עם דוגמה מודפסת, מחט והוראות – כל מה שצריך בפנים.\nבד: 100% כותנה.",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/embroidery-tablecloth/vog-pink-detail.jpg",
           "/images/store/embroidery-tablecloth/vog-pink-outline.jpg"
@@ -947,8 +947,8 @@
       "bookmark-chickens",
       "canevas-fatal-outdoor-chilling",
       "vog-tablecloth-summer",
-      "vog-tablecloth-pink",
-      "tablecloth-autumn"
+      "tablecloth-autumn",
+      "vog-tablecloth-pink"
     ],
     "category": "kits",
     "categories": [

@@ -1,0 +1,26 @@
+{
+  "orderId": "49700d09919ef8231bb03390",
+  "documentId": "cace5325-6049-4ca5-b833-238b97c08627",
+  "amount": 375,
+  "purchases": [
+    {
+      "slug": "needle-threader",
+      "quantity": 1
+    },
+    {
+      "slug": "special-embroidery-kits",
+      "quantity": 1,
+      "variant": "vog-tablecloth-pink"
+    },
+    {
+      "slug": "needle",
+      "quantity": 1
+    },
+    {
+      "slug": "embroidery-books",
+      "quantity": 1,
+      "variant": "type-4"
+    }
+  ],
+  "paidAt": "2026-12-27T14:49:07.182Z"
+}

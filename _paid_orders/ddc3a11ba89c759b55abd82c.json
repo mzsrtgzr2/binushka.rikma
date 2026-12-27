@@ -1,0 +1,13 @@
+{
+  "orderId": "ddc3a11ba89c759b55abd82c",
+  "documentId": "83e4e3c6-eb41-4ac3-af98-7ced227bd74e",
+  "amount": 135,
+  "purchases": [
+    {
+      "slug": "scissors",
+      "quantity": 1,
+      "variant": "victorinox"
+    }
+  ],
+  "paidAt": "2026-12-27T09:27:39.969Z"
+}

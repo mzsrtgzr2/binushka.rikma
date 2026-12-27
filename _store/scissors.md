@@ -15,7 +15,7 @@ gallery:
 category: tools
 variants:
   bohin-leopard-classic:
-    name: מספרי רקמה Bohin מנומרות קלאסיות 9 ס"מ
+    name: "מספרי רקמה Bohin מנומרות קלאסיות 9 ס\"מ"
     price: 75
     stock: 1
     image: /images/store/scissors/bohin-leopard-classic-card.jpg
@@ -24,7 +24,7 @@ variants:
       - /images/store/scissors/bohin-leopard-classic-angle.jpg
     description: "מספרי רקמה מנומרות קלאסיות של Bohin, גודל 9 ס״מ.\nפלדה איכותית עם חוד מדויק לעבודות רקמה, מיוצרות בצרפת מאז 1833."
   bohin-leopard-purple:
-    name: מספרי רקמה Bohin מנומרות סגול־אדום־שחור 9 ס"מ
+    name: "מספרי רקמה Bohin מנומרות סגול־אדום־שחור 9 ס\"מ"
     price: 75
     stock: 1
     image: /images/store/scissors/bohin-leopard-purple.jpg
@@ -59,7 +59,7 @@ variants:
   victorinox:
     name: מספרי רקמה חסידה מוזהבים Victorinox
     price: 110
-    stock: 1
+    stock: 0
     image: /images/store/scissors/screenshot-2026-10-04-at-14-59-58-mutrsqcp.jpg
     gallery:
       - /images/store/scissors/screenshot-2026-10-04-at-15-00-08-mutrsqcp.jpg

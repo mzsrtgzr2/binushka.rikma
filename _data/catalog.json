@@ -566,7 +566,7 @@
         "price": 110,
         "image": "/images/store/scissors/screenshot-2026-10-04-at-14-59-58-mutrsqcp.jpg",
         "description": "יש מספריים שקונים כי צריך מספריים, ויש כאלה שפשוט כיף להחזיק ליד הרקמה. מיוצרות באיטליה.\nמספרי הרקמה של Victorinox הם מספריים מחושלים בעיצוב חסידה קלאסי, עם ידיות מצופות זהב ולהבים חדים ומדויקים. הם מתאימים במיוחד לחיתוך חוטי רקמה, בד ועבודות תפירה ורקמה עדינות.\nקטנים מספיק כדי להיכנס לכל קלמר רקמה, יפים מספיק כדי להשאיר אותם על שולחן העבודה.\n\nפרטים:\nVictorinox\nדגם: 8.1040.12",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/scissors/screenshot-2026-10-04-at-15-00-08-mutrsqcp.jpg",
           "/images/store/scissors/screenshot-2026-10-04-at-15-00-40-mutrsqcp.jpg"
@@ -620,11 +620,11 @@
       "bohin-leopard-purple",
       "9",
       "9-2",
-      "victorinox",
       "singer-pro-95",
       "prym-pinking",
       "dmc-marbleized-95",
       "type-3",
+      "victorinox",
       "singer"
     ],
     "category": "tools"

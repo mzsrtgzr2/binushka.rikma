@@ -24,7 +24,7 @@ variants:
   type-6:
     name: רקמות החיים ויום יום על פי יומיקו
     price: 195
-    stock: 1
+    stock: 2
     image: /images/store/embroidery-books/screenshot-2026-10-02-at-20-28-23-mur8mwk5.jpg
     gallery:
       - /images/store/embroidery-books/screenshot-2026-10-02-at-20-27-12-mur8kvr3.jpg

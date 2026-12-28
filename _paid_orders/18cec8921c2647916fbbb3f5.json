@@ -1,0 +1,13 @@
+{
+  "orderId": "18cec8921c2647916fbbb3f5",
+  "documentId": "551e6b2d-4330-4f58-9917-628e75b2ddf6",
+  "amount": 405,
+  "purchases": [
+    {
+      "slug": "embroidery-books",
+      "quantity": 2,
+      "variant": "type-6"
+    }
+  ],
+  "paidAt": "2026-12-28T19:01:36.612Z"
+}

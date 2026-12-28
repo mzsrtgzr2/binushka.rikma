@@ -14,6 +14,13 @@
       "name": "סט חוטים מנצנצים",
       "price": 330
     },
+    "dmc-variegated-set": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סט 36 חוטי DMC מתחלפים",
+      "price": 159
+    },
     "embroidery-books": {
       "stock": null,
       "outOfStock": false,

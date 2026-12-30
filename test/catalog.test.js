@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { installFixtureWorkshops } = require('./fixtures/workshops');
+const { installFixtureInventory } = require('./fixtures/inventory');
 const store = require('../lib/store');
 const {
   buildOrder,
@@ -15,6 +16,7 @@ const {
 } = require('../lib/catalog');
 
 const FIXTURES = installFixtureWorkshops();
+installFixtureInventory();
 
 test('fixture workshops are built from markdown like the real ones', () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), [
@@ -422,7 +424,14 @@ test('workshop places are stock: sold out and over-booking are rejected', () => 
 });
 
 test('shop out_of_stock products cannot be sold', () => {
-  assert.match(buildOrder([{ id: 'yam', quantity: 1 }], 'pickup').error, /אין מספיק מלאי/);
+  const { BUNDLED_INVENTORY } = require('../lib/catalog/load');
+  const prev = BUNDLED_INVENTORY.yam;
+  BUNDLED_INVENTORY.yam = { ...prev, outOfStock: true, stock: 0 };
+  try {
+    assert.match(buildOrder([{ id: 'yam', quantity: 1 }], 'pickup').error, /אין מספיק מלאי/);
+  } finally {
+    BUNDLED_INVENTORY.yam = prev;
+  }
 });
 
 test('preorder products can be sold when out of stock', () => {
@@ -450,6 +459,7 @@ test('preorder on a single variant allows that type when stock is zero', () => {
     variants: {
       ...(prevInv.variants || {}),
       singer: { stock: 0, preorder: true },
+      'type-3': { stock: 2 },
     },
   };
   PRODUCTS.scissors = {
@@ -457,6 +467,7 @@ test('preorder on a single variant allows that type when stock is zero', () => {
     variants: {
       ...prevProduct.variants,
       singer: { ...prevProduct.variants.singer, stock: 0, preorder: true },
+      'type-3': { ...prevProduct.variants['type-3'], stock: 2 },
     },
   };
   try {

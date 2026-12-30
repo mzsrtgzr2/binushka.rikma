@@ -10,8 +10,10 @@ const coupons = require('../lib/coupons');
 const orderMail = require('../lib/checkout/order-mail');
 const pendingOrders = require('../lib/checkout/pending-orders');
 const { installFixtureWorkshops } = require('./fixtures/workshops');
+const { installFixtureInventory } = require('./fixtures/inventory');
 
 installFixtureWorkshops();
+installFixtureInventory();
 
 const body = {
   firstName: 'נועה',

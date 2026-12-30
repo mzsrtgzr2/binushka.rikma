@@ -11,9 +11,9 @@ async function fillCheckout(page) {
   await page.check('#checkout-terms');
 }
 
-async function addFoxToCart(page) {
-  await page.goto('/store/fox/');
-  const add = page.locator('[data-cart-add="fox"]').first();
+async function addFixtureToCart(page) {
+  await page.goto('/store/fixture-product/');
+  const add = page.locator('[data-cart-add="fixture-product"]').first();
   await expect(add).toBeEnabled();
   await add.click();
   await page.goto('/checkout/');
@@ -21,7 +21,7 @@ async function addFoxToCart(page) {
 
 test('checkout posts the cart and follows the payment url', async ({ page }) => {
   let payload;
-  await addFoxToCart(page);
+  await addFixtureToCart(page);
   await fillCheckout(page);
 
   await page.route('**/api/checkout/', async (route) => {
@@ -43,7 +43,7 @@ test('checkout posts the cart and follows the payment url', async ({ page }) => 
   await page.click('.checkout-form__submit');
   await page.waitForURL('https://sandbox.meshulam.co.il/pay/e2e');
 
-  expect(payload.items[0].id).toBe('fox');
+  expect(payload.items[0].id).toBe('fixture-product');
   expect(payload.shipping).toBe('courier');
   expect(payload.firstName).toBe('בדיקה');
   expect(payload.phone).toBe('0501234567');
@@ -62,7 +62,7 @@ test('a real sandbox payment form opens', async ({ page }) => {
     'set E2E_SANDBOX=1 and point E2E_BASE_URL at a deployment with MORNING_ENV=sandbox'
   );
 
-  await addFoxToCart(page);
+  await addFixtureToCart(page);
   await fillCheckout(page);
   await page.click('.checkout-form__submit');
   /* Morning's sandbox page pulls slow external assets, so wait for the
@@ -77,7 +77,7 @@ test('a sandbox card completes the purchase and lands on thanks', async ({ page 
     'set E2E_SANDBOX=1 and E2E_SANDBOX_PAY=1: Grow guards the submit with a reCAPTCHA image challenge that a bot cannot solve'
   );
 
-  await addFoxToCart(page);
+  await addFixtureToCart(page);
   await fillCheckout(page);
   await page.click('.checkout-form__submit');
   await page.waitForURL(/^https:\/\/sandbox\./, { timeout: 60000, waitUntil: 'commit' });

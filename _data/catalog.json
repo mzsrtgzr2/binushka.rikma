@@ -227,6 +227,11 @@
     ],
     "category": "fabrics"
   },
+  "fixture-product": {
+    "name": "מוצר בדיקה",
+    "price": 220,
+    "category": "embroidered-works"
+  },
   "floss-25-set": {
     "name": "חוטי מולינה dmc",
     "variants": {

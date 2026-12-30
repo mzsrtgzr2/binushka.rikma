@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const catalog = require('../_data/catalog.json');
+const inventory = require('../api/inventory-data.json').products;
 
 /*
  * Every product that has an "add to cart" button has to arrive at the
@@ -57,7 +58,24 @@ test.describe('catalog sweep', () => {
   }
 
   test('three different products share one cart and one subtotal', async ({ page }) => {
-    const picks = ['fox', 'needle', 'pencil-case'];
+    /* Live stock decides what can be added, so pick buyable products from the
+       snapshot instead of hard-coding slugs that may have sold out. */
+    const buyable = (slug) => {
+      const product = catalog[slug];
+      const inv = inventory[slug] || {};
+      return (
+        Boolean(product) &&
+        product.price > 0 &&
+        !product.variants &&
+        !product.variable &&
+        !inv.outOfStock &&
+        (inv.stock == null || inv.stock >= 1)
+      );
+    };
+    const picks = ['fixture-product'].concat(
+      Object.keys(catalog).filter((slug) => slug !== 'fixture-product' && buyable(slug))
+    ).slice(0, 3);
+    test.skip(picks.length < 3, 'not enough buyable products');
     const expected = picks.reduce((sum, slug) => sum + catalog[slug].price, 0);
 
     for (const slug of picks) {

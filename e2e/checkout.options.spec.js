@@ -27,7 +27,7 @@ function total(page) {
 
 test.describe('shipping law', () => {
   test('below ₪250 delivery is paid', async ({ page }) => {
-    await openCheckout(page, { fox: 1 }); // ₪220
+    await openCheckout(page, { 'fixture-product': 1 }); // ₪220
 
     await pickShipping(page, 'pickup');
     await expect(total(page)).toHaveText('₪220');
@@ -38,7 +38,7 @@ test.describe('shipping law', () => {
   });
 
   test('above ₪250 registered is free and courier is only the upgrade', async ({ page }) => {
-    await openCheckout(page, { fox: 2 }); // ₪440
+    await openCheckout(page, { 'fixture-product': 2 }); // ₪440
 
     await pickShipping(page, 'pickup');
     await expect(total(page)).toHaveText('₪440');
@@ -49,7 +49,7 @@ test.describe('shipping law', () => {
   });
 
   test('pickup hides the address fields and courier brings them back', async ({ page }) => {
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
 
     await pickShipping(page, 'pickup');
     await expect(page.locator('#checkout-address-fields')).toBeHidden();
@@ -71,7 +71,7 @@ test.describe('coupons', () => {
       });
     });
 
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await pickShipping(page, 'pickup');
     await expect(total(page)).toHaveText('₪220');
 
@@ -99,7 +99,7 @@ test.describe('coupons', () => {
       });
     });
 
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await pickShipping(page, 'pickup');
     await page.fill('#checkout-coupon-code', 'nope');
     await page.click('#checkout-coupon-apply');
@@ -111,7 +111,7 @@ test.describe('coupons', () => {
 
 test.describe('form options', () => {
   test('gift wrapping reveals the card message', async ({ page }) => {
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await expect(page.locator('#checkout-gift-message-group')).toBeHidden();
     await page.check('#checkout-pack-as-gift');
     await expect(page.locator('#checkout-gift-message-group')).toBeVisible();
@@ -120,7 +120,7 @@ test.describe('form options', () => {
   });
 
   test('a reusable carton can be asked for when something is shipped', async ({ page }) => {
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await expect(page.locator('#checkout-reuse-carton-group')).toBeVisible();
     await page.check('#checkout-reuse-carton');
     await expect(page.locator('#checkout-reuse-carton')).toBeChecked();
@@ -146,7 +146,7 @@ test.describe('form options', () => {
       });
     });
 
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await expect(page.locator('#checkout-installments-group')).toBeVisible();
     await expect(page.locator('#checkout-installments option')).toHaveCount(6);
     await expect(page.locator('#checkout-installments-note')).toContainText('6 תשלומים');
@@ -159,7 +159,7 @@ test.describe('form options', () => {
       await route.continue();
     });
 
-    await openCheckout(page, { fox: 1 });
+    await openCheckout(page, { 'fixture-product': 1 });
     await page.fill('#checkout-first-name', 'בדיקה');
     await page.fill('#checkout-last-name', 'אוטומטית');
     await page.fill('#checkout-phone', '0501234567');

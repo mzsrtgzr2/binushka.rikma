@@ -102,6 +102,13 @@
         }
       }
     },
+    "fixture-product": {
+      "stock": 9999,
+      "outOfStock": false,
+      "limitedStock": false,
+      "name": "מוצר בדיקה",
+      "price": 220
+    },
     "floss-25-set": {
       "stock": null,
       "outOfStock": false,

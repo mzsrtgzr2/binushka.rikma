@@ -3,8 +3,10 @@ const assert = require('node:assert/strict');
 const { buildOrder, applyVariantNote, applyWorkshopNote, applyGiftPacking } = require('../lib/catalog');
 const checkout = require('../lib/routes/checkout');
 const { installFixtureWorkshops } = require('../test/fixtures/workshops');
+const { installFixtureInventory } = require('../test/fixtures/inventory');
 
 installFixtureWorkshops();
+installFixtureInventory();
 
 const customerBody = {
   firstName: 'נועה',

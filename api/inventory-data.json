@@ -139,8 +139,8 @@
     },
     "fox": {
       "stock": null,
-      "outOfStock": false,
-      "limitedStock": true,
+      "outOfStock": true,
+      "limitedStock": false,
       "name": "רקמת שועל משמח",
       "price": 220
     },

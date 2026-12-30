@@ -88,7 +88,7 @@ variants:
   canevas-fatal-outdoor-chilling:
     name: ערכת גובלן – Outdoor Chilling מבית Canevas Fatal
     price: 330
-    stock: 1
+    stock: 0
     image: /images/store/canevas-fatal/outdoor-chilling-box.jpg
     gallery:
       - /images/store/canevas-fatal/outdoor-chilling-back.jpg

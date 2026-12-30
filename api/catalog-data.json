@@ -918,7 +918,7 @@
         "price": 330,
         "image": "/images/store/canevas-fatal/outdoor-chilling-box.jpg",
         "description": "ערכת רקמת גובלן צרפתית – איור של Mameko Maeda, מבית Canevas Fatal.\nכל החומרים בפנים: בד קנבס כותנה, 6 גווני חוט DMC מותאמים, מחט גובלן של Bohin וחוברת הוראות מאוירת.\nהתוצר הסופי בגודל 15×20 ס\"מ.\nמה שמיוחד במותג: אפס שימוש ב-AI – כל היצירות של יוצרים מקומיים צרפתיים, כולל הרקמת שמלמדת איך לרקום.",
-        "stock": 1,
+        "stock": 0,
         "gallery": [
           "/images/store/canevas-fatal/outdoor-chilling-back.jpg",
           "/images/store/canevas-fatal/outdoor-chilling-contents.jpg",
@@ -955,9 +955,9 @@
       "atelier-59-dove",
       "bookmark-eiffel",
       "bookmark-chickens",
-      "canevas-fatal-outdoor-chilling",
       "vog-tablecloth-summer",
       "tablecloth-autumn",
+      "canevas-fatal-outdoor-chilling",
       "vog-tablecloth-pink"
     ],
     "category": "kits",

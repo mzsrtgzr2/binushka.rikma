@@ -7,7 +7,7 @@ price: ₪159
 cart_price: 159
 out_of_stock: false
 limited_stock: true
-stock: 1
+stock: 2
 hide: false
 order: 13
 preorder: false

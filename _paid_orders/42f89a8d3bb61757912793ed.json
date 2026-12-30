@@ -1,0 +1,13 @@
+{
+  "orderId": "42f89a8d3bb61757912793ed",
+  "documentId": "a0688e32-115b-4415-bf58-bf4823a3f442",
+  "amount": 313.5,
+  "purchases": [
+    {
+      "slug": "workshop-mothers-29-01-27",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2026-12-30T18:06:29.047Z",
+  "coupon": "MOMISBACK"
+}

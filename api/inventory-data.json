@@ -357,8 +357,8 @@
       "price": 85
     },
     "scrunchie-nimrim-psim-kachol-regular": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י נמרים ופסים כחולים",
       "price": 30

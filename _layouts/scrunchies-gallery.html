@@ -50,8 +50,11 @@ layout: default
   {% if item.scrunchie_gallery %}{% assign is_gallery_item = true %}{% endif %}
   {% if item.category == 'scrunchies-gallery' %}{% assign is_gallery_item = true %}{% endif %}
   {% if item.categories %}{% if item.categories contains 'scrunchies-gallery' %}{% assign is_gallery_item = true %}{% endif %}{% endif %}
-  {% comment %} Only scrunchies that are in stock and not hidden belong in the shop grid. {% endcomment %}
-  {% if is_gallery_item and item.out_of_stock != true and item.stock != 0 %}
+  {% comment %} Only scrunchies that are in stock belong in the shop grid; an item flagged show_sold_out stays visible marked as sold out. {% endcomment %}
+  {% assign g_show_item = false %}
+  {% if item.out_of_stock != true and item.stock != 0 %}{% assign g_show_item = true %}{% endif %}
+  {% if item.show_sold_out %}{% assign g_show_item = true %}{% endif %}
+  {% if is_gallery_item and g_show_item %}
     {% if item.scrunchie_size == 'regular' %}{% assign g_regular = g_regular | push: item %}
     {% elsif item.scrunchie_size == 'large' %}{% assign g_large = g_large | push: item %}
     {% elsif item.scrunchie_size == 'fancy' %}{% assign g_fancy = g_fancy | push: item %}
@@ -149,6 +152,8 @@ layout: default
         {% if item.scrunchie_size == 'regular' %}{% assign item_size_rank = 1 %}{% elsif item.scrunchie_size == 'large' %}{% assign item_size_rank = 2 %}{% elsif item.scrunchie_size == 'fancy' %}{% assign item_size_rank = 3 %}{% endif %}
         {% assign item_preorder = false %}
         {% if item.out_of_stock or item.stock == 0 %}{% if item.preorder %}{% assign item_preorder = true %}{% endif %}{% endif %}
+        {% assign item_soldout = false %}
+        {% if item.out_of_stock or item.stock == 0 %}{% assign item_soldout = true %}{% endif %}
         <article class="scrunchies-variant gallery-card" data-product-id="{{ slug }}"
           data-size-rank="{{ item_size_rank }}"
           data-gallery-type="{{ item.scrunchie_type }}"
@@ -183,7 +188,11 @@ layout: default
           <p class="scrunchies-variant__desc">{% if size_info %}{{ size_info.label }}{% elsif item.scrunchie_size %}{{ item.scrunchie_size }}{% endif %}</p>
           <div class="gallery-card__footer">
             <div class="scrunchies-variant__price">{{ item.price }}</div>
+            {% if item_soldout and item_preorder == false %}
+            <span class="scrunchies-variant__soldout">אזל המלאי</span>
+            {% else %}
             <button type="button" class="button {% if item_preorder %}button--preorder{% else %}button--primary{% endif %}" data-cart-add="{{ slug }}"{% if item_preorder %} data-preorder="true"{% endif %}>{% if item_preorder %}הזמיני מראש{% else %}הוסיפי לסל{% endif %}</button>
+            {% endif %}
           </div>
         </article>
         {% endfor %}
@@ -289,6 +298,8 @@ html { scroll-behavior: smooth; }
 .gallery-card__footer { margin-top: auto; padding-top: 4px; }
 .gallery-card .scrunchies-variant__price { font-size: 20px; line-height: 1.2; margin: 0 0 10px; padding: 0 14px; }
 .gallery-card .button { width: calc(100% - 28px); padding: 9px 14px; }
+.gallery-card .scrunchies-variant__soldout { display: block; width: calc(100% - 28px); padding: 9px 14px; text-align: center; border-radius: 999px; background: #eee; color: #666; font-weight: 700; }
+.gallery-card[data-available="0"] .gallery-card__img { opacity: .55; }
 .gallery-card__meta { margin: 0 0 6px; font-size: .72rem; opacity: .65; min-height: 1.4em; padding: 0 14px; }
 .gallery-card[hidden] { display: none !important; }
 </style>

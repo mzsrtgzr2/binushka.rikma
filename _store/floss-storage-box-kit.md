@@ -23,6 +23,7 @@ alts:
   - כרטיסיית פלסטיק לליפוף חוט רקמה
   - "בוחרים חוט, מלפפים על כרטיסייה, מדביקים מספר גוון ומכניסים לקופסה"
 gallery:
+  - /images/store/floss-storage-box-kit/kit-all.jpg
   - /images/store/floss-storage-box-kit/kit-box.jpg
   - /images/store/floss-storage-box-kit/kit-dmc-floss.jpg
   - /images/store/floss-storage-box-kit/kit-stickers.jpg

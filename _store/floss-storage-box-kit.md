@@ -11,7 +11,7 @@ limited_stock: true
 hide: false
 preorder: false
 limited_edition: false
-order: 59
+order: 0
 description: "קופסה עם 24 תאים, 50 כרטיסיות, מלפף, מדבקות מספרי גוונים ו-4 חוטי DMC. 129 ₪."
 seo_title: "ערכת סדר ואחסון לחוטי רקמה עם חוטי DMC | רקמה בינושקה"
 alts:

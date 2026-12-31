@@ -16,15 +16,15 @@ description: "קופסה עם 24 תאים, 50 כרטיסיות, מלפף, מדב
 seo_title: "ערכת אחסון לחוטי רקמה עם חוטי DMC | רקמה בינושקה"
 alts:
   - ערכת סדר לחוטי רקמה עם קופסה, כרטיסיות, מדבקות ו-4 חוטי DMC
+  - קופסת אחסון שקופה עם כרטיסיות לחוטי רקמה
   - ארבע דוללות DMC בירוק בהיר, ירוק כהה, סגול ולילך
   - מדבקות עם מספרי גוונים של DMC
   - כרטיסיית פלסטיק לליפוף חוט רקמה
-  - קופסת אחסון שקופה עם כרטיסיות לחוטי רקמה
 gallery:
+  - /images/store/floss-storage-box-kit/kit-box.jpg
   - /images/store/floss-storage-box-kit/kit-dmc-floss.jpg
   - /images/store/floss-storage-box-kit/kit-stickers.jpg
   - /images/store/floss-storage-box-kit/kit-card.jpg
-  - /images/store/floss-storage-box-kit/kit-box.jpg
 category: threads
 categories:
   - threads

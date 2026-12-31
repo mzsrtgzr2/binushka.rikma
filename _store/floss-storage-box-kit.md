@@ -1,5 +1,5 @@
 ---
-title: ערכת סדר לחוטי רקמה + 4 חוטי DMC
+title: קופסת אחסון לחוטי רקמה
 date: 2026-12-31 10:45:00 +0000
 subtitle: קופסה, כרטיסיות, מלפף ומדבקות מספרים, עם 4 חוטי DMC להתחלה
 image: /images/store/floss-storage-box-kit/kit-all.jpg

@@ -123,6 +123,13 @@
         }
       }
     },
+    "floss-storage-box-kit": {
+      "stock": 3,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "ערכת סדר לחוטי רקמה + 4 חוטי DMC",
+      "price": 129
+    },
     "flower-bag": {
       "stock": null,
       "outOfStock": false,

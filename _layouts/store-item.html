@@ -235,7 +235,7 @@ layout: default
             class="product-gallery__image lazy"
             data-gallery-main
             data-src="{{ gallery_main | relative_url }}"
-            alt="{{ page.title }}"
+            alt="{{ page.alts[0] | default: page.title }}"
           >
           {% if sold_out %}
             <div class="out-of-stock">אזל מהמלאי</div>
@@ -261,7 +261,7 @@ layout: default
             aria-label="תמונה {{ forloop.index }} מתוך {{ gallery_images.size }}"
             aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
           >
-            <img class="lazy" data-src="{{ img | relative_url }}" alt="">
+            <img class="lazy" data-src="{{ img | relative_url }}" alt="{{ page.alts[forloop.index0] | default: page.title }}">
           </button>
           {% endfor %}
         </div>

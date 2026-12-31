@@ -258,6 +258,16 @@
     ],
     "category": "threads"
   },
+  "floss-storage-box-kit": {
+    "name": "ערכת סדר לחוטי רקמה + 4 חוטי DMC",
+    "price": 129,
+    "category": "threads",
+    "categories": [
+      "threads",
+      "kits",
+      "beginners"
+    ]
+  },
   "flower-bag": {
     "name": "תיק בד לזר פרחים",
     "variants": {

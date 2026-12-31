@@ -1,0 +1,24 @@
+---
+title: "סקראנצ'י פסים בורדו ותכלת"
+subtitle: "פסים בורדו ותכלת, בד מפריז"
+image: /images/scrunchies/gallery/scrunchie-psim-burdo-tchelet-large-1.jpg
+gallery:
+  - /images/scrunchies/gallery/scrunchie-psim-burdo-tchelet-large-2.jpg
+price: ₪45
+cart_price: 45
+stock: 1
+limited_stock: true
+out_of_stock: false
+hide: false
+scrunchie_gallery: true
+scrunchie_size: large
+order: 57
+scrunchie_type: כותנה
+scrunchie_color: אדום
+fabric_country: פריז
+limited_edition: false
+preorder: false
+category: scrunchies-gallery
+---
+
+סקראנצ'י מבד כותנה מפריז עם פסים בורדו ותכלת. גודל גדול. תפורה בעבודת יד, פריט יחיד.

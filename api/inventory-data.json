@@ -454,6 +454,20 @@
       "name": "סקראנצ'י פסים בז'",
       "price": 30
     },
+    "scrunchie-psim-burdo-tchelet-large": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פסים בורדו ותכלת",
+      "price": 45
+    },
+    "scrunchie-psim-burdo-tchelet-regular": {
+      "stock": 1,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פסים בורדו ותכלת",
+      "price": 30
+    },
     "scrunchie-psim-sagol-kachol": {
       "stock": 1,
       "outOfStock": false,

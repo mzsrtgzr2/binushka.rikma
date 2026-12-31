@@ -754,6 +754,16 @@
     "price": 30,
     "category": "scrunchies-gallery"
   },
+  "scrunchie-psim-burdo-tchelet-large": {
+    "name": "סקראנצ'י פסים בורדו ותכלת",
+    "price": 45,
+    "category": "scrunchies-gallery"
+  },
+  "scrunchie-psim-burdo-tchelet-regular": {
+    "name": "סקראנצ'י פסים בורדו ותכלת",
+    "price": 30,
+    "category": "scrunchies-gallery"
+  },
   "scrunchie-psim-sagol-kachol": {
     "name": "סקראנצ'י פסים סגול כחול",
     "price": 30,

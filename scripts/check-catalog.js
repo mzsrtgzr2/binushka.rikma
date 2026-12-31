@@ -13,6 +13,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const store = require('../lib/store');
+const { altProblems } = require('../lib/store/alts');
 
 const root = path.join(__dirname, '..');
 const errors = [];
@@ -93,6 +94,17 @@ for (const dirName of ['_store', '_projects']) {
       const ref = match.replace(/[.,;:]+$/, '');
       if (!fs.existsSync(path.join(root, ref))) errors.push(`${dirName}/${file}: image not found: ${ref}`);
     }
+  }
+}
+
+/* `alts:` entries must stay plain strings: a YAML mapping (unquoted ": ", JSON,
+ * or a literal \u escape) renders as broken alt text in the product gallery. */
+for (const dirName of ['_store', '_projects']) {
+  for (const file of fs.readdirSync(path.join(root, dirName)).filter((f) => f.endsWith('.md'))) {
+    const text = fs.readFileSync(path.join(root, dirName, file), 'utf8');
+    const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!match) continue;
+    for (const problem of altProblems(match[1])) errors.push(`${dirName}/${file}: ${problem}`);
   }
 }
 

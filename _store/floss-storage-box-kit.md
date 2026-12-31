@@ -1,7 +1,7 @@
 ---
 title: קופסת אחסון לחוטי רקמה
 date: 2026-12-31 10:45:00 +0000
-subtitle: קופסה, כרטיסיות, מלפף ומדבקות מספרים, עם 4 חוטי DMC להתחלה
+subtitle: קופסה, כרטיסיות, מלפף, מדבקות מספרים ו-2 משחילי חוטים, עם 4 חוטי DMC להתחלה
 image: /images/store/floss-storage-box-kit/kit-all.jpg
 price: ₪129
 cart_price: 129

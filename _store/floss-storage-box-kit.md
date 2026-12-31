@@ -20,11 +20,13 @@ alts:
   - ארבע דוללות DMC בירוק בהיר, ירוק כהה, סגול ולילך
   - מדבקות עם מספרי גוונים של DMC
   - כרטיסיית פלסטיק לליפוף חוט רקמה
+  - ארבעה שלבים לסדר חוטי רקמה: בוחרים חוט, מלפפים על כרטיסייה, מדביקים מספר גוון ומכניסים לקופסה
 gallery:
   - /images/store/floss-storage-box-kit/kit-box.jpg
   - /images/store/floss-storage-box-kit/kit-dmc-floss.jpg
   - /images/store/floss-storage-box-kit/kit-stickers.jpg
   - /images/store/floss-storage-box-kit/kit-card.jpg
+  - /images/store/floss-storage-box-kit/kit-steps.jpg
 category: threads
 categories:
   - threads

@@ -330,6 +330,14 @@
     });
   }
 
+  function syncVoucherForVisibility(items) {
+    var group = document.getElementById('checkout-voucher-for-group');
+    if (!group) return;
+    group.hidden = !items.some(function (item) {
+      return item.id === 'voucher-gift';
+    });
+  }
+
   /** Scrunchie fabric note — only relevant when סקראנצ'יז are in the cart. */
   function syncVariantNoteVisibility(items) {
     var group = document.getElementById('checkout-variant-note-group');
@@ -353,6 +361,7 @@
       if (linesEl) linesEl.innerHTML = '';
       syncVariantNoteVisibility(items);
       syncParticipantsVisibility(items);
+      syncVoucherForVisibility(items);
       return [];
     }
 
@@ -386,6 +395,7 @@
 
     syncVariantNoteVisibility(items);
     syncParticipantsVisibility(items);
+    syncVoucherForVisibility(items);
     var shipping = syncShippingVisibility(items);
     var ship = shipping ? shippingCost(selectedShipping(), subtotal) : 0;
     var discount = appliedCoupon && appliedCoupon.discount ? Number(appliedCoupon.discount) : 0;
@@ -416,6 +426,7 @@
     'shipping',
     'variantNote',
     'participantsNote',
+    'voucherFor',
     'packAsGift',
     'giftMessage',
     'orderNote',
@@ -455,7 +466,7 @@
     }
     if (value == null || value === '') return;
     if (name === 'shipping' && ['pickup', 'registered', 'courier'].indexOf(String(value)) === -1) return;
-    if (name === 'variantNote' || name === 'giftMessage' || name === 'participantsNote') {
+    if (name === 'variantNote' || name === 'giftMessage' || name === 'participantsNote' || name === 'voucherFor') {
       value = String(value).slice(0, 200);
     }
     if (name === 'orderNote') {
@@ -642,10 +653,16 @@
     var hasScrunchie = items.some(function (item) {
       return item.id === 'scrunchies';
     });
+    var hasVoucher = items.some(function (item) {
+      return item.id === 'voucher-gift';
+    });
     if (hasScrunchie && data.variantNote) {
       payload.variantNote = String(data.variantNote).trim();
     }
     if (data.participantsNote) payload.participantsNote = String(data.participantsNote).trim();
+    if (hasVoucher && data.voucherFor) {
+      payload.voucherFor = String(data.voucherFor).trim().slice(0, 200);
+    }
     if (data.packAsGift) {
       payload.packAsGift = true;
       if (data.giftMessage) payload.giftMessage = String(data.giftMessage).trim().slice(0, 200);

@@ -27,6 +27,7 @@ const body = {
   shipping: 'courier',
   variantNote: 'תחרה זהובה',
   participantsNote: 'נועה ומאיה',
+  voucherFor: 'דנה כהן',
   packAsGift: true,
   giftMessage: 'מזל טוב!',
   orderNote: 'בבקשה להשאיר ליד הדלת',
@@ -72,6 +73,7 @@ test('buildSnapshot keeps every customer field and note', () => {
   assert.match(snapshot.shippingLabel, /שליח/);
   assert.equal(snapshot.notes.variantNote, 'תחרה זהובה');
   assert.equal(snapshot.notes.participantsNote, 'נועה ומאיה');
+  assert.equal(snapshot.notes.voucherFor, 'דנה כהן');
   assert.equal(snapshot.notes.packAsGift, true);
   assert.equal(snapshot.notes.giftMessage, 'מזל טוב!');
   assert.equal(snapshot.notes.orderNote, 'בבקשה להשאיר ליד הדלת');
@@ -110,6 +112,7 @@ test('renderOrderEmail includes items, notes, and totals in Hebrew', () => {
     coupon: { code: 'TEN', discount: 17, type: 'percent', value: 10 },
     notes: {
       variantNote: 'תחרה',
+      voucherFor: 'דנה כהן',
       packAsGift: true,
       giftMessage: 'מזל טוב',
       orderNote: 'בבקשה להשאיר ליד הדלת',
@@ -125,6 +128,7 @@ test('renderOrderEmail includes items, notes, and totals in Hebrew', () => {
   assert.match(mail.html, /תחרה/);
   assert.match(mail.html, /מזל טוב/);
   assert.match(mail.html, /אריזה כמתנה/);
+  assert.match(mail.html, /עבור מי להפיק את השובר/);
   assert.match(mail.html, /הערות להזמנה/);
   assert.match(mail.html, /בבקשה להשאיר ליד הדלת/);
   assert.match(mail.html, /קרטון בשימוש חוזר/);
@@ -135,6 +139,7 @@ test('renderOrderEmail includes items, notes, and totals in Hebrew', () => {
   assert.match(mail.html, /doc-12345678/);
   assert.match(mail.text, /קוד קופון: TEN/);
   assert.match(mail.text, /אריזה כמתנה: כן/);
+  assert.match(mail.text, /עבור מי להפיק את השובר: דנה כהן/);
   assert.match(mail.text, /הערות להזמנה: בבקשה להשאיר ליד הדלת/);
   assert.match(mail.text, /האם לשלוח את ההזמנה בקרטון בשימוש חוזר: כן/);
   assert.match(mail.text, /סה״כ לתשלום: ₪178/);

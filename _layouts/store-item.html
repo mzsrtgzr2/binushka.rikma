@@ -164,7 +164,7 @@ layout: default
                     aria-label="תמונה {{ forloop.index }} מתוך {{ v_images.size }}"
                     aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
                   >
-                    <img class="lazy" data-src="{{ img | relative_url }}" alt="">
+                    <img class="lazy" data-src="{{ img | relative_url }}" alt="{{ v.name | escape }}">
                   </button>
                   {% endfor %}
                 </div>

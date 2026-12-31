@@ -3,8 +3,8 @@ title: ערכת אחסון לחוטי רקמה
 date: 2026-12-31 10:45:00 +0000
 subtitle: קופסה, כרטיסיות, מלפף, מדבקות מספרים ו-2 משחילי חוטים, עם 4 חוטי DMC להתחלה
 image: /images/store/floss-storage-box-kit/kit-all.jpg
-price: ₪129
-cart_price: 129
+price: ₪125
+cart_price: 125
 stock: 3
 out_of_stock: false
 limited_stock: true
@@ -12,7 +12,7 @@ hide: false
 preorder: false
 limited_edition: false
 order: 4
-description: "קופסה עם 24 תאים, 50 כרטיסיות, מלפף, מדבקות מספרי גוונים ו-4 חוטי DMC. 129 ₪."
+description: "קופסה עם 24 תאים, 50 כרטיסיות, מלפף, מדבקות מספרי גוונים ו-4 חוטי DMC. 125 ₪."
 seo_title: "ערכת אחסון לחוטי רקמה עם חוטי DMC | רקמה בינושקה"
 alts:
   - ערכת סדר לחוטי רקמה עם קופסה, כרטיסיות, מדבקות ו-4 חוטי DMC

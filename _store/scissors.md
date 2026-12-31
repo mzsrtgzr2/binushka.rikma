@@ -7,7 +7,7 @@ price: ₪70 – ₪140
 out_of_stock: false
 limited_stock: true
 hide: false
-order: 6
+order: 7
 preorder: false
 limited_edition: false
 gallery:

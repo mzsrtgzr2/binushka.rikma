@@ -7,7 +7,7 @@ price: ₪10
 out_of_stock: false
 limited_stock: false
 hide: false
-order: 5
+order: 6
 preorder: false
 limited_edition: false
 category: fabrics

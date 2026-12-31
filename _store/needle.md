@@ -8,7 +8,7 @@ out_of_stock: false
 limited_stock: false
 hide: false
 cart_price: 2
-order: 4
+order: 5
 preorder: false
 gallery:
   - /images/store/needle/screenshot-2026-09-25-at-20-15-47-muh86vqh.jpg

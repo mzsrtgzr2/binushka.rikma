@@ -363,6 +363,13 @@
       "name": "סקראנצ'י נמרים ופסים כחולים",
       "price": 30
     },
+    "scrunchie-nimrim-psim-vrod-regular": {
+      "stock": 3,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י נמרים ופסים ורודים",
+      "price": 30
+    },
     "scrunchie-poodle-tzarfati-fancy": {
       "stock": 0,
       "outOfStock": true,

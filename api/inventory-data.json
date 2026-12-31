@@ -454,6 +454,20 @@
       "name": "סקראנצ'י פירות על משבצות תכלת",
       "price": 30
     },
+    "scrunchie-prirot-tzevaonim-regular": {
+      "stock": 2,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פירות צבעוני",
+      "price": 30
+    },
+    "scrunchie-psim-bez-prachim-kchulim-regular": {
+      "stock": 2,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "סקראנצ'י פסים בז' ופרחים כחולים",
+      "price": 30
+    },
     "scrunchie-psim-bezh-large": {
       "stock": 0,
       "outOfStock": true,

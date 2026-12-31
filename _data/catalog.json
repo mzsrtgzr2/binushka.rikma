@@ -759,6 +759,16 @@
     "price": 30,
     "category": "scrunchies-gallery"
   },
+  "scrunchie-prirot-tzevaonim-regular": {
+    "name": "סקראנצ'י פירות צבעוני",
+    "price": 30,
+    "category": "scrunchies-gallery"
+  },
+  "scrunchie-psim-bez-prachim-kchulim-regular": {
+    "name": "סקראנצ'י פסים בז' ופרחים כחולים",
+    "price": 30,
+    "category": "scrunchies-gallery"
+  },
   "scrunchie-psim-bezh-large": {
     "name": "סקראנצ'י פסים בז'",
     "price": 45,

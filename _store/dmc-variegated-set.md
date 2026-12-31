@@ -3,13 +3,13 @@ title: סט 36 חוטי DMC מתחלפים
 date: 2026-12-28 11:15:00 +0000
 subtitle: צבעים שמתחלפים לאורך החוט
 image: /images/store/dmc-variegated-set/img-1.jpg
-price: ₪159
-cart_price: 159
+price: ₪155
+cart_price: 155
 out_of_stock: false
 limited_stock: true
 stock: 2
 hide: false
-order: 14
+order: 13
 preorder: false
 limited_edition: false
 gallery:

@@ -9,7 +9,7 @@ limited_stock: false
 hide: false
 stock: 4
 cart_price: 330
-order: 13
+order: 12
 preorder: false
 limited_edition: false
 gallery:

@@ -10,7 +10,7 @@ out_of_stock: true
 hide: true
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 25
+order: 26
 scrunchie_type: כותנה
 scrunchie_color: ורוד
 fabric_country:

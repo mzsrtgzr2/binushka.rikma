@@ -81,29 +81,6 @@ layout: default
           <p class="store-item-subtitle">{{ page.subtitle }}</p>
         {% endif %}
 
-        {% if page.variant_picker %}
-        <div class="store-picker" data-variant-picker>
-          <p class="store-picker__label">בחירת סט</p>
-          <div class="store-picker__chips" role="tablist" aria-label="בחירת סט">
-            {% for vid in picker_variant_ids %}
-            {% assign v = cart_meta.variants[vid] %}
-            <button
-              type="button"
-              class="store-picker__chip{% if vid == picker_selected %} is-selected{% endif %}"
-              role="tab"
-              id="picker-tab-{{ vid }}"
-              data-picker-select="{{ vid }}"
-              aria-selected="{% if vid == picker_selected %}true{% else %}false{% endif %}"
-              aria-controls="picker-panel-{{ vid }}"
-            >
-              <span class="store-picker__chip-title">{{ v.name | remove_first: 'סט ' }}</span>
-              {% if v.coming_soon %}<span class="store-picker__chip-note">בקרוב</span>{% endif %}
-            </button>
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-
         {% if content != blank %}
         <div class="store-item-content">
           {{ content }}
@@ -147,16 +124,39 @@ layout: default
             </button>
           </div>
           {% elsif cart_meta.variants and page.variant_picker %}
+          <div class="store-picker" data-variant-picker>
+            <p class="store-picker__label">בחירת סט</p>
+            <div class="store-picker__chips" role="tablist" aria-label="בחירת סט">
+              {% for vid in picker_variant_ids %}
+              {% assign v = cart_meta.variants[vid] %}
+              <button
+                type="button"
+                class="store-picker__chip{% if vid == picker_selected %} is-selected{% endif %}"
+                role="tab"
+                id="picker-tab-{{ vid }}"
+                data-picker-select="{{ vid }}"
+                aria-selected="{% if vid == picker_selected %}true{% else %}false{% endif %}"
+                aria-controls="picker-panel-{{ vid }}"
+              >
+                <span class="store-picker__chip-title">{{ v.name | remove_first: 'סט ' }}</span>
+                {% if v.coming_soon %}<span class="store-picker__chip-note">בקרוב</span>{% endif %}
+              </button>
+              {% endfor %}
+            </div>
+          </div>
           <div class="store-picker__panels">
             {% for vid in picker_variant_ids %}
             {% assign v = cart_meta.variants[vid] %}
+            {% assign page_price_num = page.price | remove: '₪' | plus: 0 %}
             <article class="store-variant store-picker__panel{% if vid == picker_selected %} is-active{% endif %}" data-variant-id="{{ vid }}" data-picker-panel="{{ vid }}" id="picker-panel-{{ vid }}">
               <div class="store-variant__info">
                 <h3 class="store-variant__name">{{ v.name }}</h3>
                 {% if v.description %}
                 <p class="store-variant__desc">{{ v.description }}</p>
                 {% endif %}
+                {% unless v.price == page_price_num %}
                 <div class="store-variant__price">₪{{ v.price }}</div>
+                {% endunless %}
                 {% if v.coming_soon %}
                 <div class="store-variant__stock coming-soon-text">בקרוב</div>
                 {% endif %}

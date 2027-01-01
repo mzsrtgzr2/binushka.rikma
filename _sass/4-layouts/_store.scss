@@ -1062,6 +1062,17 @@ body.store-menu-open {
   margin: 0 0 14px;
 }
 
+.store-picker__note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-alt-color);
+}
+
+.store-picker__note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .store-picker__label {
   margin: 0 0 8px;
   font-size: 14px;

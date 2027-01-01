@@ -169,6 +169,9 @@ layout: default
             </article>
             {% endfor %}
           </div>
+          {% if page.picker_note %}
+          <p class="store-picker__note">{{ page.picker_note }}</p>
+          {% endif %}
           {% elsif cart_meta.variants %}
           <div class="store-variants">
             {% assign variant_ids = cart_meta.variant_order %}

@@ -497,8 +497,8 @@
       "price": 30
     },
     "scrunchie-psim-sagol-kachol": {
-      "stock": 1,
-      "outOfStock": false,
+      "stock": 0,
+      "outOfStock": true,
       "limitedStock": true,
       "name": "סקראנצ'י פסים סגול כחול",
       "price": 30

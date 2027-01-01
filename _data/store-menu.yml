@@ -65,6 +65,8 @@
     - gift-card
     - birth-gifts
     - embroidered-works
+  slugs:
+    - thread-sticker-sets
   children:
     - id: gift-card
       label: גיפט קארד

@@ -609,6 +609,23 @@
       "limitedStock": false,
       "name": "מדבקות לרקמה"
     },
+    "thread-sticker-sets": {
+      "stock": null,
+      "outOfStock": false,
+      "limitedStock": false,
+      "name": "סט חוטי DMC ומדבקות לרקמה",
+      "variants": {
+        "garden": {
+          "stock": 10
+        },
+        "boho": {
+          "stock": 0
+        },
+        "legend": {
+          "stock": 0
+        }
+      }
+    },
     "voucher-gift": {
       "stock": null,
       "outOfStock": false,

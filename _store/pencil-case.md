@@ -8,7 +8,7 @@ out_of_stock: false
 limited_stock: false
 hide: false
 cart_price: 25
-order: 13
+order: 14
 preorder: false
 limited_edition: false
 stock: 20

@@ -50,6 +50,9 @@
               {%- if variant[1].preorder -%}
               ,"preorder": true
               {%- endif -%}
+              {%- if variant[1].coming_soon -%}
+              ,"coming_soon": true
+              {%- endif -%}
             }
             {%- assign vfirst = false -%}
           {%- endfor -%}

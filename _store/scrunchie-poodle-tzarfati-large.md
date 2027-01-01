@@ -10,7 +10,7 @@ out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: large
-order: 35
+order: 36
 scrunchie_type: כותנה
 scrunchie_color: שמנת
 fabric_country:

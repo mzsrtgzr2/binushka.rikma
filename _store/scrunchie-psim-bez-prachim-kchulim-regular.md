@@ -13,7 +13,7 @@ out_of_stock: false
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 59
+order: 60
 scrunchie_type: כותנה
 scrunchie_color: בז'
 fabric_country:

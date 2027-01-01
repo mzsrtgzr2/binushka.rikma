@@ -11,7 +11,7 @@ out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: fancy
-order: 46
+order: 47
 scrunchie_type: כתר
 scrunchie_color: שמנת
 fabric_country:

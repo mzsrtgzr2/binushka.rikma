@@ -10,7 +10,7 @@ price: ₪70
 out_of_stock: false
 limited_stock: true
 hide: false
-order: 24
+order: 25
 preorder: false
 limited_edition: false
 category: kits

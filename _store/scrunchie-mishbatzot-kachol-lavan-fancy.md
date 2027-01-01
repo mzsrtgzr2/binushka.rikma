@@ -11,7 +11,7 @@ out_of_stock: false
 hide: false
 scrunchie_gallery: true
 scrunchie_size: fancy
-order: 47
+order: 48
 scrunchie_type: כתר
 scrunchie_color: כחול
 fabric_country:

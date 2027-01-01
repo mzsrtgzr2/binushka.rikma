@@ -9,7 +9,7 @@ out_of_stock: false
 limited_stock: true
 stock: 2
 hide: false
-order: 13
+order: 14
 preorder: false
 limited_edition: false
 gallery:

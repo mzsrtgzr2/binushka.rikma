@@ -10,7 +10,7 @@ out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: large
-order: 31
+order: 32
 scrunchie_type: כותנה
 scrunchie_color: תכלת
 fabric_country:

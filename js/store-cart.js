@@ -151,7 +151,7 @@
 
   function validVariant(p, variant) {
     var row = p && p.variants && variant ? variantRow(p, variant) : null;
-    return !!(row && Number(row.price) > 0);
+    return !!(row && Number(row.price) > 0 && !row.coming_soon);
   }
 
   function linePrice(p, extra) {
@@ -660,8 +660,14 @@
       var p = byId[id];
       var perVariant = hasPerVariantStock(p);
       var multiType = isMultiTypeProduct(p);
+      var sellableVariantIds = perVariant
+        ? Object.keys(p.variants).filter(function (vid) {
+            return !p.variants[vid].coming_soon;
+          })
+        : [];
       var stockGone = perVariant
-        ? Object.keys(p.variants).every(function (vid) {
+        ? sellableVariantIds.length > 0 &&
+          sellableVariantIds.every(function (vid) {
             return typeof p.variants[vid].stock === 'number' && p.variants[vid].stock <= 0;
           })
         : Boolean(p.outOfStock) || p.stock === 0;
@@ -670,8 +676,8 @@
         p.kind !== 'workshop' &&
         (Boolean(p.preorder) ||
           (perVariant &&
-            Object.keys(p.variants).length > 0 &&
-            Object.keys(p.variants).every(function (vid) {
+            sellableVariantIds.length > 0 &&
+            sellableVariantIds.every(function (vid) {
               var row = p.variants[vid];
               if (!(typeof row.stock === 'number' && row.stock <= 0)) return true;
               return Boolean(row.preorder) || Boolean(p.preorder);

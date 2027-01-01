@@ -17,6 +17,28 @@ layout: default
 {% if cart_meta.variants or page.variants %}
   {% assign has_variants = true %}
 {% endif %}
+{% assign picker_variant_ids = '' | split: '' %}
+{% assign picker_selected = '' %}
+{% if page.variant_picker and cart_meta.variants %}
+  {% assign picker_variant_ids = cart_meta.variant_order %}
+  {% if picker_variant_ids == nil or picker_variant_ids.size == 0 %}
+    {% assign picker_variant_ids = '' | split: '' %}
+    {% for variant in cart_meta.variants %}
+      {% assign picker_variant_ids = picker_variant_ids | push: variant[0] %}
+    {% endfor %}
+  {% endif %}
+  {% for vid in picker_variant_ids %}
+    {% assign v = cart_meta.variants[vid] %}
+    {% unless v.coming_soon %}
+      {% if picker_selected == '' %}
+        {% assign picker_selected = vid %}
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
+  {% if picker_selected == '' %}
+    {% assign picker_selected = picker_variant_ids | first %}
+  {% endif %}
+{% endif %}
 
 {% assign page_image = page.image %}
 {% if page_image == blank and page.variants %}
@@ -57,6 +79,29 @@ layout: default
 
         {% if page.subtitle %}
           <p class="store-item-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
+
+        {% if page.variant_picker %}
+        <div class="store-picker" data-variant-picker>
+          <p class="store-picker__label">בחירת סט</p>
+          <div class="store-picker__chips" role="tablist" aria-label="בחירת סט">
+            {% for vid in picker_variant_ids %}
+            {% assign v = cart_meta.variants[vid] %}
+            <button
+              type="button"
+              class="store-picker__chip{% if vid == picker_selected %} is-selected{% endif %}"
+              role="tab"
+              id="picker-tab-{{ vid }}"
+              data-picker-select="{{ vid }}"
+              aria-selected="{% if vid == picker_selected %}true{% else %}false{% endif %}"
+              aria-controls="picker-panel-{{ vid }}"
+            >
+              <span class="store-picker__chip-title">{{ v.name | remove_first: 'סט ' }}</span>
+              {% if v.coming_soon %}<span class="store-picker__chip-note">בקרוב</span>{% endif %}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
         {% endif %}
 
         {% if content != blank %}
@@ -100,6 +145,29 @@ layout: default
             <button type="button" class="button button--primary section-button" data-cart-add="{{ slug }}" data-analytics="add_to_cart" disabled>
               {% if preorder %}הזמיני מראש{% else %}הוסיפי לסל{% endif %}
             </button>
+          </div>
+          {% elsif cart_meta.variants and page.variant_picker %}
+          <div class="store-picker__panels">
+            {% for vid in picker_variant_ids %}
+            {% assign v = cart_meta.variants[vid] %}
+            <article class="store-variant store-picker__panel{% if vid == picker_selected %} is-active{% endif %}" data-variant-id="{{ vid }}" data-picker-panel="{{ vid }}" id="picker-panel-{{ vid }}">
+              <div class="store-variant__info">
+                <h3 class="store-variant__name">{{ v.name }}</h3>
+                {% if v.description %}
+                <p class="store-variant__desc">{{ v.description }}</p>
+                {% endif %}
+                <div class="store-variant__price">₪{{ v.price }}</div>
+                {% if v.coming_soon %}
+                <div class="store-variant__stock coming-soon-text">בקרוב</div>
+                {% endif %}
+              </div>
+              {% if v.coming_soon %}
+              <button type="button" class="button button--primary" disabled>בקרוב</button>
+              {% else %}
+              <button type="button" class="button button--primary" data-cart-add="{{ slug }}" data-cart-variant="{{ vid }}" data-analytics="add_to_cart">הוסיפי לסל</button>
+              {% endif %}
+            </article>
+            {% endfor %}
           </div>
           {% elsif cart_meta.variants %}
           <div class="store-variants">
@@ -226,7 +294,58 @@ layout: default
       {% endif %}
     </div>
 
-    {% if gallery_images.size > 0 %}
+    {% if page.variant_picker %}
+    <div class="store-item-layout__media">
+      {% for vid in picker_variant_ids %}
+      {% assign v = cart_meta.variants[vid] %}
+      {% assign v_images = '' | split: '' %}
+      {% if v.image != nil and v.image != '' %}
+        {% assign v_images = v_images | push: v.image %}
+      {% endif %}
+      {% if v.gallery %}
+        {% for gimg in v.gallery %}
+          {% unless gimg == v.image %}
+            {% assign v_images = v_images | push: gimg %}
+          {% endunless %}
+        {% endfor %}
+      {% endif %}
+      <div class="product-gallery store-picker__gallery{% if vid == picker_selected %} is-active{% endif %}" data-product-gallery data-picker-gallery="{{ vid }}">
+        {% if v_images.size > 0 %}
+        {% assign v_main = v_images | first %}
+        <div class="product-gallery__stage store-item-image-container">
+          <img
+            class="product-gallery__image lazy"
+            data-gallery-main
+            data-src="{{ v_main | relative_url }}"
+            alt="{{ v.name | escape }}"
+          >
+          {% if v_images.size > 1 %}
+          <button type="button" class="product-gallery__nav product-gallery__nav--prev" data-gallery-prev aria-label="תמונה קודמת"></button>
+          <button type="button" class="product-gallery__nav product-gallery__nav--next" data-gallery-next aria-label="תמונה הבאה"></button>
+          {% endif %}
+        </div>
+        {% if v_images.size > 1 %}
+        <div class="product-gallery__thumbs" role="list">
+          {% for img in v_images %}
+          <button
+            type="button"
+            class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+            data-gallery-src="{{ img | relative_url }}"
+            aria-label="תמונה {{ forloop.index }} מתוך {{ v_images.size }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            <img class="lazy" data-src="{{ img | relative_url }}" alt="{{ v.name | escape }}">
+          </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="store-picker__placeholder"><span>בקרוב</span></div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% elsif gallery_images.size > 0 %}
     {% assign gallery_main = gallery_images | first %}
     <div class="store-item-layout__media">
       <div class="product-gallery" data-product-gallery>

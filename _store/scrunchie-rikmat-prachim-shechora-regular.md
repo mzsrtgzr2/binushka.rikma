@@ -10,7 +10,7 @@ out_of_stock: false
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 28
+order: 29
 scrunchie_type: רקמה
 scrunchie_color: שחור
 fabric_country:

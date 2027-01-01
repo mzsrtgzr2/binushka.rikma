@@ -10,7 +10,7 @@ out_of_stock: true
 hide: true
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 30
+order: 31
 scrunchie_type: כותנה
 scrunchie_color: לבן
 fabric_country: שווייץ

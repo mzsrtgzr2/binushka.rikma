@@ -10,7 +10,7 @@ out_of_stock: true
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 53
+order: 54
 scrunchie_type: רקמה
 scrunchie_color: בז'
 fabric_country:

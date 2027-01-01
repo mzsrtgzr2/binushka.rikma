@@ -13,7 +13,7 @@ out_of_stock: false
 hide: false
 scrunchie_gallery: true
 scrunchie_size: regular
-order: 58
+order: 59
 scrunchie_type: כותנה
 scrunchie_color: חום
 fabric_country: פריז

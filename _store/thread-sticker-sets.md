@@ -29,7 +29,6 @@ variants:
       - /images/store/thread-sticker-sets/01-spread.jpg
       - /images/store/thread-sticker-sets/02-package-closed.jpg
       - /images/store/thread-sticker-sets/05-package-open-stickers.jpg
-      - /images/store/thread-sticker-sets/08-stickers-closeup.jpg
       - /images/store/thread-sticker-sets/09-stickers-hand.jpg
     description: "🧵 6 חוטי DMC\n🌼 5 מדבקות שנמסות במים\n⏳ כ-5 עד 8 שעות יצירה"
   boho:

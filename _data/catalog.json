@@ -557,7 +557,7 @@
         "price": 75,
         "image": "/images/store/scissors/bohin-leopard-purple.jpg",
         "description": "מספרי רקמה מנומרות בגווני סגול, אדום ושחור של Bohin, גודל 9 ס״מ.\nפלדה איכותית עם חוד מדויק לעבודות רקמה, מיוצרות בצרפת מאז 1833.",
-        "stock": 0,
+        "stock": 1,
         "gallery": [
           "/images/store/scissors/bohin-leopard-purple-hand.jpg",
           "/images/store/scissors/bohin-leopard-purple-angle.jpg",
@@ -637,12 +637,12 @@
     },
     "variant_order": [
       "bohin-leopard-classic",
+      "bohin-leopard-purple",
       "9",
       "9-2",
       "singer-pro-95",
       "prym-pinking",
       "dmc-marbleized-95",
-      "bohin-leopard-purple",
       "type-3",
       "victorinox",
       "singer"

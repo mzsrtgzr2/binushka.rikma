@@ -26,7 +26,7 @@ variants:
   bohin-leopard-purple:
     name: "מספרי רקמה Bohin מנומרות סגול־אדום־שחור 9 ס\"מ"
     price: 75
-    stock: 0
+    stock: 1
     image: /images/store/scissors/bohin-leopard-purple.jpg
     gallery:
       - /images/store/scissors/bohin-leopard-purple-hand.jpg

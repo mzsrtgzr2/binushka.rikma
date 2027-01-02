@@ -218,12 +218,19 @@
           "/images/store/fabrics/screenshot-2026-09-25-at-20-20-16-muh89n5h.jpg",
           "/images/store/fabrics/screenshot-2026-09-25-at-20-20-30-muh89n5i.jpg"
         ]
+      },
+      "type-4": {
+        "name": "דריל כחול כהה",
+        "price": 10,
+        "image": "",
+        "description": "גודל ריבוע לפחות 25*25 ס״מ. מעולה לרקמה יפנית סאשיקו"
       }
     },
     "variant_order": [
       "type-1",
       "type-2",
-      "type-3"
+      "type-3",
+      "type-4"
     ],
     "category": "fabrics"
   },

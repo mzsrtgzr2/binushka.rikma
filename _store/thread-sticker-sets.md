@@ -34,7 +34,7 @@ variants:
   mosh:
     name: "סט מוש"
     price: 50
-    stock: 1
+    stock: 10
     image: /images/store/thread-sticker-sets/10-mosh-spread.jpg
     gallery:
       - /images/store/thread-sticker-sets/14-mosh-package.jpg

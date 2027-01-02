@@ -130,6 +130,17 @@ variants:
       - /images/store/embroidery-books/embroidery-botanical-page.jpg
       - /images/store/embroidery-books/embroidery-botanical-purse-page.jpg
     description: "ספר יפהפה של Arounna Khounnoraj שמציג רקמה בוטנית בסגנון מודרני, נקי ומלא השראה.\nבספר תמצאי מדריך תכים מלא, פרויקטים צעד־אחר־צעד והמון רעיונות לצמחים, עלים ופרחים — מהרקמות הקטנות ועד קומפוזיציות גדולות.\nמתאים גם למי שרק מתחילה לרקום.\n\nשפה: אנגלית\nאחרון במלאי!"
+  garden-flowers-kazuko-aoki:
+    name: Embroidered Garden Flowers – רקמת פרחי גינה מאת Kazuko Aoki
+    price: 195
+    stock: 1
+    image: /images/store/embroidery-books/garden-flowers-cover.jpg
+    gallery:
+      - /images/store/embroidery-books/garden-flowers-cover-detail.jpg
+      - /images/store/embroidery-books/garden-flowers-pink-page.jpg
+      - /images/store/embroidery-books/garden-flowers-blue-page.jpg
+      - /images/store/embroidery-books/garden-flowers-tulip-page.jpg
+    description: "ספר יפהפה של Kazuko Aoki לרקמה בוטנית בסגנון יפני עדין ומדויק.\nבספר פרחי גינה, עלים וצמחים קטנים, עם הדרכה מלאה ופירוט צבעים וחוטים.\n\nשפה: אנגלית\nאחרון במלאי!"
 ---
 
 כל ספרי הרקמה מכילים בתוכם פירוט מלא ותמונות תקריב של כל הרקמות.

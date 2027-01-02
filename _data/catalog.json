@@ -160,6 +160,19 @@
           "/images/store/embroidery-books/embroidery-botanical-page.jpg",
           "/images/store/embroidery-books/embroidery-botanical-purse-page.jpg"
         ]
+      },
+      "garden-flowers-kazuko-aoki": {
+        "name": "Embroidered Garden Flowers – רקמת פרחי גינה מאת Kazuko Aoki",
+        "price": 195,
+        "image": "/images/store/embroidery-books/garden-flowers-cover.jpg",
+        "description": "ספר יפהפה של Kazuko Aoki לרקמה בוטנית בסגנון יפני עדין ומדויק.\nבספר פרחי גינה, עלים וצמחים קטנים, עם הדרכה מלאה ופירוט צבעים וחוטים.\n\nשפה: אנגלית\nאחרון במלאי!",
+        "stock": 1,
+        "gallery": [
+          "/images/store/embroidery-books/garden-flowers-cover-detail.jpg",
+          "/images/store/embroidery-books/garden-flowers-pink-page.jpg",
+          "/images/store/embroidery-books/garden-flowers-blue-page.jpg",
+          "/images/store/embroidery-books/garden-flowers-tulip-page.jpg"
+        ]
       }
     },
     "variant_order": [
@@ -171,6 +184,7 @@
       "type-9",
       "365",
       "botanical-embroidery-khounnoraj",
+      "garden-flowers-kazuko-aoki",
       "380",
       "type-4",
       "type-8"

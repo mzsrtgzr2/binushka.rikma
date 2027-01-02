@@ -12,7 +12,7 @@ in_cart: false
 noindex: true
 sitemap: false
 limited_edition: false
-order: 42
+order: 24
 category: kits
 categories:
   - kits

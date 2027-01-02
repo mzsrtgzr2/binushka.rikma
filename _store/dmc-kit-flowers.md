@@ -11,7 +11,7 @@ in_cart: false
 noindex: true
 sitemap: false
 stock: 3
-order: 40
+order: 22
 preorder: false
 limited_edition: false
 gallery:

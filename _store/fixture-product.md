@@ -10,7 +10,7 @@ limited_edition: false
 hide: true
 indexable: false
 sitemap: false
-order: 1000
+order: 36
 cart_price: 220
 preorder: false
 stock: 9999

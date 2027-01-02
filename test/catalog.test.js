@@ -69,12 +69,24 @@ test('flower-bag from markdown is chargeable at checkout', () => {
   assert.equal(order.subtotal, 240);
 });
 
-test('a coming-soon set cannot be ordered, the available set carries its name', () => {
+test('live sticker sets carry their names, removed and coming-soon sets cannot be ordered', () => {
   const garden = buildOrder([{ id: 'thread-sticker-sets', quantity: 1, variant: 'garden' }], 'pickup');
   assert.equal(garden.lines[0].price, 50);
   assert.equal(garden.lines[0].description, 'סט גינה');
-  const boho = buildOrder([{ id: 'thread-sticker-sets', quantity: 1, variant: 'boho' }], 'pickup');
-  assert.match(boho.error, /עדיין בדרך/);
+  const mosh = buildOrder([{ id: 'thread-sticker-sets', quantity: 1, variant: 'mosh' }], 'pickup');
+  assert.equal(mosh.lines[0].price, 50);
+  assert.equal(mosh.lines[0].description, 'סט מוש');
+  const removed = buildOrder([{ id: 'thread-sticker-sets', quantity: 1, variant: 'boho' }], 'pickup');
+  assert.match(removed.error, /סוג לא תקין/);
+
+  const variant = PRODUCTS['thread-sticker-sets'].variants.garden;
+  variant.coming_soon = true;
+  try {
+    const early = buildOrder([{ id: 'thread-sticker-sets', quantity: 1, variant: 'garden' }], 'pickup');
+    assert.match(early.error, /עדיין בדרך/);
+  } finally {
+    delete variant.coming_soon;
+  }
 });
 
 test('checkout charges the catalog price, not a client price', () => {

@@ -1104,6 +1104,18 @@
           "/images/store/thread-sticker-sets/09-stickers-hand.jpg"
         ]
       },
+      "mosh": {
+        "name": "סט מוש",
+        "price": 50,
+        "image": "/images/store/thread-sticker-sets/10-mosh-spread.jpg",
+        "description": "🧵 6 חוטי DMC\n🐕 5 מדבקות שנמסות במים\n⏳ כ-5 עד 8 שעות יצירה",
+        "stock": 1,
+        "gallery": [
+          "/images/store/thread-sticker-sets/11-mosh-stickers-closeup.jpg",
+          "/images/store/thread-sticker-sets/12-mosh-sticker-hand.jpg",
+          "/images/store/thread-sticker-sets/13-mosh-floss-closeup.jpg"
+        ]
+      },
       "boho": {
         "name": "סט בוהו",
         "price": 50,
@@ -1123,6 +1135,7 @@
     },
     "variant_order": [
       "garden",
+      "mosh",
       "boho",
       "legend"
     ],

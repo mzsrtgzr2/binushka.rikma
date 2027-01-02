@@ -1,0 +1,21 @@
+{
+  "orderId": "cdaafaa27c3457f745844c83",
+  "documentId": "5b9cba89-6481-4660-94ac-5b59e65cd4c1",
+  "amount": 125,
+  "purchases": [
+    {
+      "slug": "canvas-bag",
+      "quantity": 1
+    },
+    {
+      "slug": "thread-sticker-sets",
+      "quantity": 1,
+      "variant": "garden"
+    },
+    {
+      "slug": "pencil-case",
+      "quantity": 1
+    }
+  ],
+  "paidAt": "2027-01-02T13:31:29.818Z"
+}

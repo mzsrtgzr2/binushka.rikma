@@ -8,7 +8,7 @@
       "price": 450
     },
     "canvas-bag": {
-      "stock": 2,
+      "stock": 1,
       "outOfStock": false,
       "limitedStock": true,
       "name": "תיק בד לרקמה",
@@ -244,7 +244,7 @@
       }
     },
     "pencil-case": {
-      "stock": 20,
+      "stock": 19,
       "outOfStock": false,
       "limitedStock": false,
       "name": "קלמר קנבס לרקמה",
@@ -632,7 +632,7 @@
       "name": "סט חוטי DMC ומדבקות לרקמה",
       "variants": {
         "garden": {
-          "stock": 10
+          "stock": 9
         },
         "boho": {
           "stock": 0

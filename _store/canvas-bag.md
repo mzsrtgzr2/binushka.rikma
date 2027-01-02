@@ -1,12 +1,12 @@
 ---
 title: תיק בד לרקמה
 date: 2027-01-02 12:23:00 +0000
-subtitle: גוון טבעי, 42×38 ס״מ
+subtitle: "גוון טבעי, 42×38 ס״מ"
 image: /images/store/canvas-bag/canvas-bag-full.jpg
 price: ₪25
 out_of_stock: false
 limited_stock: true
-stock: 2
+stock: 1
 hide: false
 order: 24
 preorder: false

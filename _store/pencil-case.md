@@ -11,7 +11,7 @@ cart_price: 25
 order: 14
 preorder: false
 limited_edition: false
-stock: 20
+stock: 19
 gallery:
   - /images/store/pencil-case/screenshot-2026-09-23-at-18-52-54-mueaerl2.jpg
   - /images/store/pencil-case/screenshot-2026-09-23-at-18-53-15-mueaerl2.jpg

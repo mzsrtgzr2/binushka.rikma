@@ -35,6 +35,7 @@ variants:
   type-4:
     name: דריל כחול כהה
     price: 10
+    image: /images/store/fabrics/drill-navy-folded.jpg
     description: "גודל ריבוע לפחות 25*25 ס״מ. מעולה לרקמה יפנית סאשיקו"
 ---
 

@@ -37,6 +37,7 @@ variants:
     stock: 1
     image: /images/store/thread-sticker-sets/10-mosh-spread.jpg
     gallery:
+      - /images/store/thread-sticker-sets/14-mosh-package.jpg
       - /images/store/thread-sticker-sets/11-mosh-stickers-closeup.jpg
       - /images/store/thread-sticker-sets/12-mosh-sticker-hand.jpg
       - /images/store/thread-sticker-sets/13-mosh-floss-closeup.jpg

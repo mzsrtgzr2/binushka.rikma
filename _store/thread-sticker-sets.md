@@ -10,7 +10,7 @@ hide: false
 preorder: false
 limited_edition: false
 order: 12
-description: "סט חוטי DMC ומדבקות נמסות במים לרקמה, 50 ₪ לסט. בוחרים סט גינה, מוש, בוהו או אגדה ומתחילים לרקום."
+description: "סט חוטי DMC ומדבקות נמסות במים לרקמה, 50 ₪ לסט. בוחרים סט גינה או סט מוש ומתחילים לרקום."
 seo_title: "סט חוטי DMC ומדבקות לרקמה | רקמה בינושקה"
 variant_picker: true
 picker_note: 'לא כולל <a href="/store/fabrics">בד</a>, <a href="/store/needle">מחט</a> ו<a href="/store/hoops">חישוק</a>'
@@ -42,17 +42,5 @@ variants:
       - /images/store/thread-sticker-sets/12-mosh-sticker-hand.jpg
       - /images/store/thread-sticker-sets/13-mosh-floss-closeup.jpg
     description: "🧵 6 חוטי DMC\n🐕 5 מדבקות שנמסות במים\n⏳ כ-5 עד 8 שעות יצירה"
-  boho:
-    name: סט בוהו
-    price: 50
-    stock: 0
-    coming_soon: true
-    description: "גוונים אדמתיים. ציורים: קשת, אגרטל עם עשבי פמפס, שמש, ירח ונוצה."
-  legend:
-    name: סט אגדה
-    price: 50
-    stock: 0
-    coming_soon: true
-    description: "ורוד עתיק, כחול עתיק וירוק רך. ציורים: בית פטרייה, מפתח, טירה, ציפור וזר ורדים."
 ---
 

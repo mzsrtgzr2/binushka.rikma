@@ -8,6 +8,11 @@
       "embroidered-works"
     ]
   },
+  "canvas-bag": {
+    "name": "תיק בד לרקמה",
+    "price": 25,
+    "category": "fabrics"
+  },
   "dmc-etoile-set": {
     "name": "סט חוטים מנצנצים",
     "price": 330,

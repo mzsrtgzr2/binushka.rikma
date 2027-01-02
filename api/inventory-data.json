@@ -7,6 +7,13 @@
       "name": "תעודת לידה רקומה",
       "price": 450
     },
+    "canvas-bag": {
+      "stock": 2,
+      "outOfStock": false,
+      "limitedStock": true,
+      "name": "תיק בד לרקמה",
+      "price": 25
+    },
     "dmc-etoile-set": {
       "stock": 4,
       "outOfStock": false,

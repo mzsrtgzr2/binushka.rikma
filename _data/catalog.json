@@ -988,6 +988,19 @@
           "/images/store/embroidery-tablecloth/vog-pink-detail.jpg",
           "/images/store/embroidery-tablecloth/vog-pink-outline.jpg"
         ]
+      },
+      "dmc-macrame-plant-hanger": {
+        "name": "ערכת מקרמה – מתלי עציצים DMC",
+        "price": 170,
+        "image": "/images/store/macrame-kit/macrame-front.jpg",
+        "description": "ערכת מקרמה מבית DMC – שלושה מתלי עציצים קלועים, פרויקט מרגיע ליצירה ביד.\nהערכה כוללת 3 חוטי כותנה ממוחזרת Nova Vita (50 גרם, 55 מ'), 3 עציצים מתכלים והוראות, והבאתי אותה מלונדון.",
+        "stock": 1,
+        "gallery": [
+          "/images/store/macrame-kit/macrame-side.jpg",
+          "/images/store/macrame-kit/macrame-contents.jpg",
+          "/images/store/macrame-kit/macrame-hanger.jpg",
+          "/images/store/macrame-kit/macrame-details.jpg"
+        ]
       }
     },
     "variant_order": [
@@ -998,6 +1011,7 @@
       "bookmark-eiffel",
       "bookmark-chickens",
       "vog-tablecloth-summer",
+      "dmc-macrame-plant-hanger",
       "tablecloth-autumn",
       "canevas-fatal-outdoor-chilling",
       "vog-tablecloth-pink"

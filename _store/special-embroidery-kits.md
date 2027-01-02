@@ -113,6 +113,17 @@ variants:
       - /images/store/embroidery-tablecloth/vog-pink-detail.jpg
       - /images/store/embroidery-tablecloth/vog-pink-outline.jpg
     description: "ערכת רקמה פרחונית בצבע ורוד וירוק וגווניהם – מפה רקומה 80×80 ס״מ מבית VOG.\nהערכה כוללת חוטים, מפה עם דוגמה מודפסת, מחט והוראות – כל מה שצריך בפנים.\nבד: 100% כותנה."
+  dmc-macrame-plant-hanger:
+    name: ערכת מקרמה – מתלי עציצים DMC
+    price: 170
+    stock: 1
+    image: /images/store/macrame-kit/macrame-front.jpg
+    gallery:
+      - /images/store/macrame-kit/macrame-side.jpg
+      - /images/store/macrame-kit/macrame-contents.jpg
+      - /images/store/macrame-kit/macrame-hanger.jpg
+      - /images/store/macrame-kit/macrame-details.jpg
+    description: "ערכת מקרמה מבית DMC – שלושה מתלי עציצים קלועים, פרויקט מרגיע ליצירה ביד.\nהערכה כוללת 3 חוטי כותנה ממוחזרת Nova Vita (50 גרם, 55 מ'), 3 עציצים מתכלים והוראות, והבאתי אותה מלונדון."
 ---
 
 ערכות רקמה מוכנות ומפנקות מבית DMC, VOG, Djeco ו-Canevas Fatal – כל אחת עם אופי משלה.
